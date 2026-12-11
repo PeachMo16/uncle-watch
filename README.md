@@ -1,40 +1,72 @@
 # 🐀 uncle-watch
 
-**Who is selling your stock at the top — and how often they've done it before.**
+**When a Form 4 says zero, what did the seller keep?**
 
-A former NYSE Vice Chairman joined a quantum-computing company's board in 2021.
-In September 2025 he sold 15%, then 41%, then 60%, then 75% of his stake — in four consecutive days, inside a 12% price band, five days before the stock rolled over.
+The question started with the same names turning up again and again in one stock.
+These three cases follow the figures back to their source. Each case has a short offline
+replay, a Chinese write-up, and links back to the public filings.
 
-Every number in that sentence is from public SEC filings. Nobody reads them. This tool does.
+| Run | Question | What changed on a closer read |
+| --- | --- | --- |
+| `uncle case 1` | [卖到零股之后，他还握着什么？](cases/001-zero-balance/README.md) | A director sold 200,986 shares. Footnote F2 on the zero balance excludes options covering **400,000** shares. |
+| `uncle case 2` | [十万股到底是哪天卖完的？](cases/002-fagenson/README.md) | F1 says September 12. The rows add to **95,000** by then. The last 5,000 appear on September 15. [Follow the later holdings →](cases/002-fagenson/followup.md) |
+| `uncle case 3` | [卖出之后就发公告，很巧吗？](cases/003-calendar/README.md) | **16 of 20** sale rows precede an 8-K within 30 days. They point to just **four** next filing dates. Even **393 of 518** eligible calendar days precede one. |
 
-> Not investment advice. Not an accusation — everything here is legal and disclosed.
-> All data is public SEC filings. We just read them. *Someone should.*
+These are observations from QUBT filings. The sources leave questions open about vesting,
+the September dates and the later ownership table. No conclusion about intent or legality
+follows from the timing. For research only. No investment advice.
 
-## quick start
+## Try a case
 
+Node.js 18 or later, zero runtime dependencies. The first command downloads the GitHub
+release. The cases then run offline without a contact address or a data directory.
+The older npm registry version lacks these commands.
+
+```sh
+npm install -g https://github.com/PeachMo16/uncle-watch/releases/download/v0.5.0/uncle-watch-0.5.0.tgz
+uncle case 1
+uncle case 2
+uncle case 3 --json
 ```
-npx uncle-watch rate QUBT
-```
 
-or from source:
+Or run straight from source. Tests use local fixtures.
 
-```
-git clone https://github.com/PeachMo16/uncle-watch && cd uncle-watch
-node uncle.mjs rate QUBT
-```
-
-No dependencies. No API keys. Node 18+ and the SEC's public EDGAR API.
-A [weekly leaderboard](LEADERBOARD.md) of the tickers in [WATCHLIST](WATCHLIST) is
-rebuilt by GitHub Actions every Monday — send a PR to add a ticker.
-
-The parser, amendment handling, rolling-window clustering, and score dimensions are
-covered by synthetic fixtures, so the tests never need the network:
-
-```
+```sh
+git clone https://github.com/PeachMo16/uncle-watch.git
+cd uncle-watch
+node uncle.mjs case 3
 npm test
 ```
 
-## the four commands
+## Query another company
+
+For live EDGAR requests, set `SEC_USER_AGENT` locally to your name or organization
+and contact email, as described in [SEC developer guidance](https://www.sec.gov/about/developer-resources).
+Use a private environment setting. The contact goes to the SEC in the request header.
+Keep it out of commits. Cached data and generated reports live under `data/` by default.
+The [leaderboard](LEADERBOARD.md) uses [WATCHLIST](WATCHLIST) and a repository Actions
+secret with the same name on Mondays. Check the date on the snapshot.
+
+### `uncle story <TICKER>` — what was public when?
+
+```sh
+uncle story QUBT --as-of 2026-09-04 --limit all
+uncle story QUBT --as-of 2026-09-04 --limit all --json
+```
+
+A 548-day timeline shows the trade date, Form 4 filing date and the nearest qualifying
+8-K filing date in the following 30 days. The report flags whether the Form 4 had
+been filed by then. Same-day order stays unknown. Several sellers can point to one
+announcement. The calendar comparison counts overlapping windows once per start day
+and includes weekends. It is a descriptive check, with no matched control group.
+
+The input is non-derivative S rows with no 10b5-1 indication. Joint owners share
+one row. A missing price is allowed. Plan-indicated and unknown rows are counted
+separately. Amendments, empty item lists and exhibits alone stay visible in JSON
+but cannot create a new match. The tool reads filing metadata only. Short windows
+are excluded from both rates. Check reported index and XML coverage before interpreting
+a missing match. `--as-of` also loads older index pages. The default cap is 200 XMLs.
+The story command never needs price data and writes its own dated file.
 
 ### `uncle rate <TICKER>` — how uncle is this boat?
 
@@ -48,7 +80,7 @@ then scores six risk dimensions, each 0–100 with the evidence attached:
 |---|---|
 | No 10b5-1 indication | sells filed without the pre-scheduled-plan checkbox |
 | Cluster density | different insiders reaching for the exit in the same week |
-| Ladder acceleration | escalating %-of-stake sells day after day (whole run worth ≥ $25k — shape alone is not a signal) |
+| Ladder acceleration | rising fractions sold from each reported row balance day after day (whole run worth ≥ $25k — shape alone is not a signal) |
 | Exit discipline | one insider unloading inside a tight price band |
 | Dilution engine | shelf registrations and offering supplements |
 | Shell history | name changes, fresh 10-12G registrations (reverse-merger tell) |
@@ -59,14 +91,19 @@ literature gives no exchange rate against sell-side risk, and a token buy must n
 launder a boat. Absence of buying is *not* evidence of danger.
 
 Composite = weighted average = the **uncle rate**. It also derives the **uncle exit zone**:
-the price band where insiders historically pulled the ripcord.
+the price band of observed sales. A percentage uses the row's sold shares divided by
+sold shares plus the reported post-sale balance. A zero can coexist with options,
+indirect holdings or another security. Check the balance-specific footnotes and filing link.
+
+The following two examples are historical snapshots from earlier runs. Prices and
+scores change as filings, market data and coverage change.
 
 ```
 🐀 $QUBT · UNCLE RATE 83/100
 
   No 10b5-1 indication  87   20 of 23 status-known sells filed with no 10b5-1 indication
   Cluster density      100   4 strict 10-day windows with ≥2 insiders selling
-  Ladder acceleration  100   one insider escalated 53% → 100% of stake (~$573k) in 3 days
+  Ladder acceleration  100   one insider escalated 53% → 100% of each reported row balance (~$573k) in 3 days
   Exit discipline       74   5 sells inside $15.02–$16.88 (12% band)
   Dilution engine      100   27 offering/shelf filings
   Shell history         30   fresh 12(g) registration (a common reverse-merger route)
@@ -98,10 +135,9 @@ Three hundred and six insider sells at Alphabet. Every single one under an indic
   <img src="assets/radar-qubt.svg" width="46%" /> <img src="assets/radar-goog.svg" width="46%" />
 </p>
 
-### `uncle who <name|CIK>` — one uncle's entire career, and whether it just changed
+### `uncle who <name|CIK>` — has the seller's pattern changed?
 
-Every reporting owner has a personal CIK. Feed it in and get every company
-they've ever filed ownership forms on — their whole career of boats. `who` follows
+Use a reporting owner's CIK to examine their observed history. `who` follows
 the SEC's older submission-index files and downloads every supported ownership XML
 by default, grouped by **issuer CIK** so ticker and name changes stay together and
 two people with the same name stay apart. It covers what EDGAR still serves, not
@@ -160,6 +196,18 @@ comparison, and it's the reader's job to read it.
 Reports save to `data/people/<CIK>/history.json`; an explicit cutoff saves to
 `history-YYYY-MM-DD.json`. Use `--data-dir <directory>` to isolate a run. Name
 lookup searches cached insiders and refuses ambiguous matches; a CIK is direct.
+
+The first [case file: the zero with a footnote](cases/001-zero-balance/README.md)
+follows Michael Turmelle's QUBT option exercise and sale. His reported common-stock
+balance reached zero; footnote F2 separately described options underlying 400,000
+shares. The case links 23 ownership filings across three issuers and keeps an
+unresolved vesting-date discrepancy visible.
+
+`who` JSON now retains each filing's `footnotes`, `holdings`,
+`derivativeTransactions`, `derivativeHoldings` and `remarks`. Transaction
+`footnoteRefs.fields` connects a specific balance, price or ownership field to its
+notes. Those tables provide reading context; they do not enter sale comparisons
+or establish a person's total economic exposure. Read the notes beside a zero.
 
 ### History coverage options
 
@@ -225,13 +273,17 @@ Every ticker you've rated, sorted by uncle rate, with each boat's loudest dimens
   reused locally; amendments have separate accessions. A local cache is not proof
   of what was publicly available at every historical instant.
 - `who` analyzes non-derivative transactions; derivative tables and standalone
-  holdings are not converted into sales. Issuer history can include a holdings
+  holdings are retained as evidence and are not converted into sales. Issuer history can include a holdings
   filing without a purchase/sale event. Known omissions are not proof of absence.
 - Price-context ratios for sales before the available daily-price feed are now
   unavailable; the tool never substitutes a later quote for an earlier sale.
 - The weights and the $25k ladder floor are hand-tuned on a handful of anchors, not backtested. This is a reading tool, not a trading system.
 
 ## scoring changelog
+
+**v0.5.0** — Three offline cases, an 8-K timeline and links from balance fields to
+their own footnotes. The score weights are unchanged. This release also rejects
+unsupported flags, so a historical cutoff cannot be silently ignored.
 
 **v0.4 (local development)** — historical submission indexes, explicit coverage,
 CIK-based person/issuer continuity, and an independent personal-history report.
@@ -279,12 +331,6 @@ citation and two semantic overclaims; this release fixes them:
 Deferred until the full texts are read: a Kahle (2000)–style event feature (abnormal
 insider selling *before* an equity/convertible issue) and a real behavioral
 routine/opportunistic classifier worthy of the CMP name.
-
-## vibecoded
-
-This project was built conversationally with an AI agent (Claude) from one person's
-observation that the same names kept selling the same stock at the same heights.
-Zero dependencies, plain Node, every score traceable to a filing. Fork it, point it at your ticker.
 
 ## license
 

@@ -1,0 +1,344 @@
+{
+  "ticker": "QUBT",
+  "cik": "1758009",
+  "asOf": "2026-09-04",
+  "loadedForms": 73,
+  "filings": [
+    {
+      "filingDate": "2025-03-26",
+      "reportDate": "2025-03-26",
+      "form": "8-K",
+      "accessionNumber": "0001013762-25-002797",
+      "items": "5.02,7.01"
+    },
+    {
+      "filingDate": "2025-04-04",
+      "reportDate": "2025-03-26",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-029033",
+      "items": "5.08"
+    },
+    {
+      "filingDate": "2025-04-16",
+      "reportDate": "2025-04-11",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-032597",
+      "items": "5.02"
+    },
+    {
+      "filingDate": "2025-05-08",
+      "reportDate": "2025-05-02",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-041110",
+      "items": "5.02,8.01"
+    },
+    {
+      "filingDate": "2025-06-20",
+      "reportDate": "2025-06-16",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-056038",
+      "items": "5.02,5.07"
+    },
+    {
+      "filingDate": "2025-06-25",
+      "reportDate": "2025-06-22",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-057340",
+      "items": "1.01,3.02,7.01"
+    },
+    {
+      "filingDate": "2025-09-24",
+      "reportDate": "2025-09-21",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-091229",
+      "items": "1.01,3.02,7.01"
+    },
+    {
+      "filingDate": "2025-10-08",
+      "reportDate": "2025-10-05",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-097502",
+      "items": "1.01,3.02,7.01"
+    },
+    {
+      "filingDate": "2025-11-14",
+      "reportDate": "2025-11-14",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-110846",
+      "items": "2.02"
+    },
+    {
+      "filingDate": "2025-12-15",
+      "reportDate": "2025-12-15",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-121746",
+      "items": "1.01,7.01"
+    },
+    {
+      "filingDate": "2025-12-17",
+      "reportDate": "2025-12-12",
+      "form": "8-K",
+      "accessionNumber": "0001213900-25-122478",
+      "items": "5.02"
+    },
+    {
+      "filingDate": "2026-01-12",
+      "reportDate": "2026-01-11",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-003174",
+      "items": "7.01,8.01"
+    },
+    {
+      "filingDate": "2026-02-03",
+      "reportDate": "2026-02-02",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-011452",
+      "items": "2.01,7.01"
+    },
+    {
+      "filingDate": "2026-03-02",
+      "reportDate": "2026-03-02",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-022316",
+      "items": "2.02"
+    },
+    {
+      "filingDate": "2026-03-05",
+      "reportDate": "2026-03-05",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-023896",
+      "items": "8.01"
+    },
+    {
+      "filingDate": "2026-04-17",
+      "reportDate": "2026-02-02",
+      "form": "8-K/A",
+      "accessionNumber": "0001213900-26-045225",
+      "items": "2.01"
+    },
+    {
+      "filingDate": "2026-05-11",
+      "reportDate": "2026-05-11",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-054470",
+      "items": "2.02"
+    },
+    {
+      "filingDate": "2026-05-18",
+      "reportDate": "2026-05-13",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-058515",
+      "items": "7.01"
+    },
+    {
+      "filingDate": "2026-06-23",
+      "reportDate": "2026-06-22",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-070872",
+      "items": "1.01,2.01,7.01"
+    },
+    {
+      "filingDate": "2026-06-30",
+      "reportDate": "2026-06-24",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-073258",
+      "items": "3.03,5.02,5.03,5.07"
+    },
+    {
+      "filingDate": "2026-07-22",
+      "reportDate": "2026-07-17",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-080443",
+      "items": "5.02,8.01"
+    },
+    {
+      "filingDate": "2026-08-10",
+      "reportDate": "2026-08-10",
+      "form": "8-K",
+      "accessionNumber": "0001213900-26-087267",
+      "items": "2.02"
+    }
+  ],
+  "sales": [
+    {
+      "date": "2025-03-25",
+      "filingDate": "2025-03-25",
+      "accession": "0001013762-25-002360",
+      "transactionIndex": 0,
+      "shares": 200000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000101376225002360/ownership.xml"
+    },
+    {
+      "date": "2025-05-19",
+      "filingDate": "2025-05-20",
+      "accession": "0001213900-25-046135",
+      "transactionIndex": 0,
+      "shares": 39973,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025046135/ownership.xml"
+    },
+    {
+      "date": "2025-05-19",
+      "filingDate": "2025-05-20",
+      "accession": "0001213900-25-046137",
+      "transactionIndex": 0,
+      "shares": 500000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025046137/ownership.xml"
+    },
+    {
+      "date": "2025-06-09",
+      "filingDate": "2025-06-11",
+      "accession": "0001213900-25-053554",
+      "transactionIndex": 2,
+      "shares": 200986,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025053554/ownership.xml"
+    },
+    {
+      "date": "2025-06-09",
+      "filingDate": "2025-06-11",
+      "accession": "0001213900-25-053571",
+      "transactionIndex": 0,
+      "shares": 92271,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025053571/ownership.xml"
+    },
+    {
+      "date": "2025-06-10",
+      "filingDate": "2025-06-11",
+      "accession": "0001213900-25-053571",
+      "transactionIndex": 1,
+      "shares": 96679,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025053571/ownership.xml"
+    },
+    {
+      "date": "2025-06-11",
+      "filingDate": "2025-06-11",
+      "accession": "0001213900-25-053571",
+      "transactionIndex": 2,
+      "shares": 83495,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025053571/ownership.xml"
+    },
+    {
+      "date": "2025-06-12",
+      "filingDate": "2025-06-16",
+      "accession": "0001213900-25-054931",
+      "transactionIndex": 0,
+      "shares": 46440,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025054931/ownership.xml"
+    },
+    {
+      "date": "2025-08-25",
+      "filingDate": "2025-09-04",
+      "accession": "0001213900-25-084570",
+      "transactionIndex": 1,
+      "shares": 17175,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025084570/ownership.xml"
+    },
+    {
+      "date": "2025-09-04",
+      "filingDate": "2025-09-05",
+      "accession": "0001213900-25-085204",
+      "transactionIndex": 0,
+      "shares": 1000000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025085204/ownership.xml"
+    },
+    {
+      "date": "2025-09-05",
+      "filingDate": "2025-09-08",
+      "accession": "0001213900-25-085779",
+      "transactionIndex": 1,
+      "shares": 20000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025085779/ownership.xml"
+    },
+    {
+      "date": "2025-09-08",
+      "filingDate": "2025-09-08",
+      "accession": "0001213900-25-085779",
+      "transactionIndex": 2,
+      "shares": 17474,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025085779/ownership.xml"
+    },
+    {
+      "date": "2025-09-09",
+      "filingDate": "2025-09-17",
+      "accession": "0001213900-25-088596",
+      "transactionIndex": 0,
+      "shares": 15000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025088596/ownership.xml"
+    },
+    {
+      "date": "2025-09-10",
+      "filingDate": "2025-09-17",
+      "accession": "0001213900-25-088596",
+      "transactionIndex": 1,
+      "shares": 35000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025088596/ownership.xml"
+    },
+    {
+      "date": "2025-09-11",
+      "filingDate": "2025-09-17",
+      "accession": "0001213900-25-088596",
+      "transactionIndex": 2,
+      "shares": 30000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025088596/ownership.xml"
+    },
+    {
+      "date": "2025-09-12",
+      "filingDate": "2025-09-17",
+      "accession": "0001213900-25-088596",
+      "transactionIndex": 3,
+      "shares": 15000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025088596/ownership.xml"
+    },
+    {
+      "date": "2025-09-15",
+      "filingDate": "2025-09-17",
+      "accession": "0001213900-25-088596",
+      "transactionIndex": 4,
+      "shares": 5000,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025088596/ownership.xml"
+    },
+    {
+      "date": "2026-01-07",
+      "filingDate": "2026-01-12",
+      "accession": "0001213900-26-003567",
+      "transactionIndex": 1,
+      "shares": 2860,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026003567/ownership.xml"
+    },
+    {
+      "date": "2026-03-10",
+      "filingDate": "2026-03-11",
+      "accession": "0001213900-26-026432",
+      "transactionIndex": 1,
+      "shares": 68902,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026026432/ownership.xml"
+    },
+    {
+      "date": "2026-03-11",
+      "filingDate": "2026-03-11",
+      "accession": "0001213900-26-026432",
+      "transactionIndex": 2,
+      "shares": 9360,
+      "planStatus": "no 10b5-1 indication",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026026432/ownership.xml"
+    }
+  ]
+}

@@ -1,0 +1,398 @@
+{
+  "caseId": "002-fagenson",
+  "followup": "ownership-table-carry-forward-hypothesis",
+  "retrievedAt": "2026-09-04T20:52:39.582369-04:00",
+  "review": {
+    "author": "Codex",
+    "independentReview": "pending"
+  },
+  "conclusion": "No matching 100000-share exercise located. Common-share carry-forward deserves priority investigation; neither it nor expiry is established. Proxy balances remain reported, unreconciled figures.",
+  "versions": [
+    {
+      "accession": "0001213900-25-010098",
+      "filingDate": "2025-02-04",
+      "snapshotDate": "2025-01-21",
+      "commonSharesReported": 100000,
+      "vestedOptionUnderlyingSharesReported": 650000,
+      "shabaniCommonSharesReported": null
+    },
+    {
+      "accession": "0001213900-26-045699",
+      "filingDate": "2026-04-20",
+      "snapshotDate": null,
+      "commonSharesReported": 100000,
+      "vestedOptionUnderlyingSharesReported": 650000,
+      "shabaniCommonSharesReported": 37474
+    },
+    {
+      "accession": "0001213900-26-049434",
+      "filingDate": "2026-04-29",
+      "snapshotDate": null,
+      "commonSharesReported": 105530,
+      "vestedOptionUnderlyingSharesReported": 650000,
+      "shabaniCommonSharesReported": 37474
+    },
+    {
+      "accession": "0001213900-26-050296",
+      "filingDate": "2026-04-30",
+      "snapshotDate": "2026-04-27",
+      "commonSharesReported": 105530,
+      "vestedOptionUnderlyingSharesReported": 650000,
+      "shabaniCommonSharesReported": 37474
+    }
+  ],
+  "issuerOwnershipFilingsChecked": [
+    {
+      "accession": "0001213900-26-093204",
+      "filingDate": "2026-08-24",
+      "form": "4/A",
+      "owners": [
+        {
+          "cik": "1935476",
+          "name": "Huang Yuping"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-092621",
+      "filingDate": "2026-08-21",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "1935476",
+          "name": "Huang Yuping"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-082942",
+      "filingDate": "2026-07-29",
+      "form": "3",
+      "owners": [
+        {
+          "cik": "2147613",
+          "name": "Hunt Susan G."
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-063729",
+      "filingDate": "2026-06-01",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "1935476",
+          "name": "Huang Yuping"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-063727",
+      "filingDate": "2026-06-01",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "2067879",
+          "name": "Dianat Pouya"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-063726",
+      "filingDate": "2026-06-01",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "2070151",
+          "name": "Begliarbekov Milan"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-043665",
+      "filingDate": "2026-04-14",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "1960986",
+          "name": "Weimer Carl Scott"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-043663",
+      "filingDate": "2026-04-14",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "1206290",
+          "name": "TURMELLE MICHAEL C"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-043662",
+      "filingDate": "2026-04-14",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "2021223",
+          "name": "Shabani Javad"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-043661",
+      "filingDate": "2026-04-14",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "2060250",
+          "name": "Schwartz Eric Mark"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-043660",
+      "filingDate": "2026-04-14",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "1215183",
+          "name": "FAGENSON ROBERT B"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-026432",
+      "filingDate": "2026-03-11",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "1757685",
+          "name": "Roberts Christopher Bruce"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-003567",
+      "filingDate": "2026-01-12",
+      "form": "4",
+      "owners": [
+        {
+          "cik": "2070151",
+          "name": "Begliarbekov Milan"
+        }
+      ]
+    },
+    {
+      "accession": "0001213900-26-003564",
+      "filingDate": "2026-01-12",
+      "form": "3",
+      "owners": [
+        {
+          "cik": "2070151",
+          "name": "Begliarbekov Milan"
+        }
+      ]
+    }
+  ],
+  "fagensonMatchingAccessions": [
+    "0001213900-26-043660"
+  ],
+  "shabaniComparison": {
+    "rows": [
+      {
+        "date": "2025-08-18",
+        "code": "M",
+        "shares": 37474,
+        "sharesAfter": 37474
+      },
+      {
+        "date": "2025-09-05",
+        "code": "S",
+        "shares": 20000,
+        "sharesAfter": 17474
+      },
+      {
+        "date": "2025-09-08",
+        "code": "S",
+        "shares": 17474,
+        "sharesAfter": 0
+      }
+    ],
+    "laterOwnershipFilingsListed": [
+      "0001213900-26-043662"
+    ],
+    "commonSharesInAllThree2026ProxyVersions": 37474
+  },
+  "expiryHypothesis": {
+    "templateYears": 5,
+    "personal2021GrantExpirationConfirmed": false,
+    "conditionalDateIfSameTermUnamended": "2026-03-01",
+    "reasonUnconfirmed": "Signed personal contract and final disposition not located; generic template contains blank fields and a 2019 vesting start."
+  },
+  "remainingEvidenceNeeded": [
+    "Executed 2021 option agreement and amendments",
+    "Grant-level exercise, cancellation or expiry record",
+    "Company explanation or correction of ownership-table common shares"
+  ],
+  "sources": [
+    {
+      "cachePath": "data/cases/fagenson/2025-january-prospectus.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025010098/ea0229877-424b3_quantum.htm",
+      "sha256": "8bb2d1d4801915c4e5eef431f489e3e219eb3b9ec26be3fe795f8e9f685aa19b",
+      "locator": "Ownership footnote 3; footnote 6 for Shabani in 2026"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2026-preliminary-proxy.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026045699/ea0286926-01.htm",
+      "sha256": "df271ff5a37e718eaffab7062893300636ce08c5143f1a81b23bcad7eaf289bf",
+      "locator": "Ownership footnote 3; footnote 6 for Shabani in 2026"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2026-revised-preliminary-proxy.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026049434/ea0286926-03.htm",
+      "sha256": "fb655861c7f609d8c0db50d3de15d090ebb7f39b78011caddff2b06eecc11490",
+      "locator": "Ownership footnote 3; footnote 6 for Shabani in 2026"
+    },
+    {
+      "cachePath": "data/cases/fagenson/proxy-2026.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026050296/ea0286926-04.htm",
+      "sha256": "7f95c510dc41764573083f231b8dbb81d810eeb504bdd1ea9f63cc44b1c9ef06",
+      "locator": "Ownership footnote 3; footnote 6 for Shabani in 2026"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2021-director-agreement.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390021011107/ea136209ex10-1_quantum.htm",
+      "sha256": "cc54cd9e5733d2f05de12a96757b886f3e978b7c5806e708c6786c73af2cb8bd",
+      "locator": "1.2; unsigned template"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2025-option-agreement-template.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000101376225001115/ea023520501ex10-2_quantum.htm",
+      "sha256": "8e34e6376592e9fa57ced750fde0a7b726064f669f53b1bab8d07cffa3ee0a3d",
+      "locator": "3(b); holder/date/quantity blank"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2021-q1.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390021026150/f10q0321_quantum.htm",
+      "sha256": "4ea4b2e79dd082fadd9471acf111b930ec63ec67d62e6cc2ac0069e86d2ffc87",
+      "locator": "No Fagenson or 8.85 match"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2026-s8.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026076492/ea0297212-s8_quantum.htm",
+      "sha256": "b955c48bfcf84fb9f21a2afffce16673af545241503a2ff582513611110596bd",
+      "locator": "Signature page"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2026-additional-proxy.html",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026050298/ea0286926-05.htm",
+      "sha256": "6969ff23f8cb4a990b7362918842780f1b75502faf5c2a4e5895b1c465f76307",
+      "locator": "Voting notice; no ownership bridge located"
+    },
+    {
+      "cachePath": "data/cases/fagenson/issuer-index-followup.json",
+      "url": "https://data.sec.gov/submissions/CIK0001758009.json",
+      "sha256": "686d5fa6a5f299202456db28fa6d2d7358973daab0682c64aac525b4d016ecb8",
+      "locator": null
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-08-24_0001213900-26-093204.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026093204/ownership.xml",
+      "sha256": "f93c03ef7d8cd4e52fe84c52bc1b3aac36079b529275effa762368fe3a60f00d",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-08-21_0001213900-26-092621.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026092621/ownership.xml",
+      "sha256": "a2f46940ea071d6fcf047052e1b8dff1107544fc94488383ad1b06bfc401dba9",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2026-07-29_0001213900-26-082942.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026082942/ownership.xml",
+      "sha256": "9a7e21ea511b8822d1c0898eb1c963507b994ae66d0284355f475b7bcbaf5fc8",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-06-01_0001213900-26-063729.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026063729/ownership.xml",
+      "sha256": "b80810509a1c4d2c7da3d0f6b79417e758ab7cb477995cc69ab02d6fb4d70392",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-06-01_0001213900-26-063727.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026063727/ownership.xml",
+      "sha256": "f1239971c9c240ca3d245b84339cc10db44209f2d958a7f3eaf4b12310199a10",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-06-01_0001213900-26-063726.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026063726/ownership.xml",
+      "sha256": "29857a48fbaa19e298604ec709ed9f3d844d3c0569ace931a98c12246fc3e982",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-04-14_0001213900-26-043665.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026043665/ownership.xml",
+      "sha256": "44386112a9e9627f3fd5b6a0e8b61fa6b12c5771142960ecec6673b7e5624a83",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-04-14_0001213900-26-043663.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026043663/ownership.xml",
+      "sha256": "eee3a0cd98ffadc6ff84687088916fc26f8d2dedf1d4f33b0ca86f3d214a59bb",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-04-14_0001213900-26-043662.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026043662/ownership.xml",
+      "sha256": "2201e71cd3f28532896356a8301ca713b9b2a710fae846e49a6f0300f1195d0d",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-04-14_0001213900-26-043661.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026043661/ownership.xml",
+      "sha256": "2a0ca4671c0d426e3249430a30b0316edac3bc495c1e697fbba287217da7be37",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-04-14_0001213900-26-043660.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026043660/ownership.xml",
+      "sha256": "590ba86d0b3228e9ee6f92c128e30d5bbc156579559938d0db8bc2e8ed6b8842",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-03-11_0001213900-26-026432.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026026432/ownership.xml",
+      "sha256": "6dfece5f5b90071be9c4987a17084a8026875034aec33e252ee164b09c31f9f9",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/QUBT/form4/2026-01-12_0001213900-26-003567.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026003567/ownership.xml",
+      "sha256": "9e70766753e18dda51ac8590f495998ce3a5ce1daf0fb37610b2a15848052ccc",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/cases/fagenson/2026-01-12_0001213900-26-003564.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026003564/ownership.xml",
+      "sha256": "2f6dd20788a3ad6eb048148cab79b6dde1082de02550092a7a530d669268de2f",
+      "locator": "All reporting owners"
+    },
+    {
+      "cachePath": "data/cases/fagenson/shabani-index-followup.json",
+      "url": "https://data.sec.gov/submissions/CIK0002021223.json",
+      "sha256": "aca2b9a1a30d32e7c0b814e8cf004efb76be875e10a6ef7c7030695dd51b1de6",
+      "locator": null
+    },
+    {
+      "cachePath": "data/QUBT/form4/2025-09-08_0001213900-25-085779.xml",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025085779/ownership.xml",
+      "sha256": "6cf80ec22ee4663d7f13e1e89340e2f5d4d6d4c35accd7dddb707ea070b95331",
+      "locator": "Table I exercise and sale rows"
+    }
+  ]
+}

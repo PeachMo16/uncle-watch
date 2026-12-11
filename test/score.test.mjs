@@ -121,5 +121,5 @@ test('ladder has a value floor: a tiny full exit is not a signal', () => {
   ];
   const e = uncleRate({ sells: real, buys: [], clusters: [] }, bareSub).dims.find((x) => x.key === 'ladder');
   assert.equal(e.score, 100);
-  assert.match(e.evidence, /50% → 100% of stake \(~\$25,000\)/);
+  assert.match(e.evidence, /50% → 100% of each reported row balance \(~\$25,000\)/);
 });

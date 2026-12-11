@@ -105,6 +105,6 @@ test('date and CLI input errors fail explicitly', () => {
   assert.throws(() => run([], { asOf: '2026-02-30' }), /real YYYY-MM-DD/);
   assert.throws(() => parseArgs(['who', '42', '--limit', '0']), /limit/);
   assert.throws(() => parseArgs(['who', '42', '--as-of', '2026-02-30']), /real YYYY-MM-DD/);
-  assert.throws(() => parseArgs(['rate', 'AAA', '--as-of', '2025-01-01']), /only to who/);
+  assert.throws(() => parseArgs(['rate', 'AAA', '--as-of', '2025-01-01']), /not supported by rate/);
   assert.equal(parseArgs(['who', '42', '--limit', 'all']).options.cap, Infinity);
 });

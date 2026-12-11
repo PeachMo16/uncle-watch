@@ -3,3 +3,6 @@ data/
 legacy/
 chart.html
 .DS_Store
+.env
+.env.*
+*.tgz

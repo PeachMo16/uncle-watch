@@ -1,0 +1,222 @@
+{
+  "caseId": "002-fagenson",
+  "ownerCik": "1215183",
+  "issuerCik": "1758009",
+  "name": "Robert B. Fagenson",
+  "observedOn": "2026-09-04",
+  "review": {
+    "author": "Codex",
+    "authorChecks": "XML, HTML locators and Decimal arithmetic",
+    "independentReview": "pending"
+  },
+  "purchase": {
+    "date": "2020-08-27",
+    "shares": 100000,
+    "price": "1.00",
+    "outlay": "100000.00",
+    "holder": "Fagenson Fixed Income Partners, LLC",
+    "source": "0001213900-21-058018",
+    "locator": "F1"
+  },
+  "sales": [
+    {
+      "date": "2025-09-09",
+      "shares": 15000,
+      "price": "15.0199",
+      "grossProceeds": "225298.50",
+      "reportedCommonSharesAfter": 85000
+    },
+    {
+      "date": "2025-09-10",
+      "shares": 35000,
+      "price": "15.5158",
+      "grossProceeds": "543053.00",
+      "reportedCommonSharesAfter": 50000
+    },
+    {
+      "date": "2025-09-11",
+      "shares": 30000,
+      "price": "15.6294",
+      "grossProceeds": "468882.00",
+      "reportedCommonSharesAfter": 20000
+    },
+    {
+      "date": "2025-09-12",
+      "shares": 15000,
+      "price": "15.6241",
+      "grossProceeds": "234361.50",
+      "reportedCommonSharesAfter": 5000
+    },
+    {
+      "date": "2025-09-15",
+      "shares": 5000,
+      "price": "16.8820",
+      "grossProceeds": "84410.00",
+      "reportedCommonSharesAfter": 0
+    }
+  ],
+  "grossProceeds": "1556005.00",
+  "grossProceedsDividedByReportedPurchaseOutlay": "15.56005",
+  "cashComparisonScope": "Reported LLC block; gross proceeds, not personal net profit or total-investment return.",
+  "optionGrants": [
+    {
+      "date": "2021-03-01",
+      "underlyingShares": 100000,
+      "exercisePrice": "8.85",
+      "expiry": null,
+      "source": "0001213900-21-058018",
+      "locator": "F2"
+    },
+    {
+      "date": "2022-10-17",
+      "underlyingShares": 100000,
+      "exercisePrice": "2.37",
+      "expiry": "2027-10-17",
+      "source": "0001213900-22-065057"
+    },
+    {
+      "date": "2022-10-17",
+      "underlyingShares": 250000,
+      "exercisePrice": "2.37",
+      "expiry": "2027-10-17",
+      "source": "0001213900-22-065057"
+    },
+    {
+      "date": "2023-01-26",
+      "underlyingShares": 100000,
+      "exercisePrice": "1.84",
+      "expiry": null,
+      "source": "0001213900-23-005845"
+    },
+    {
+      "date": "2024-10-04",
+      "underlyingShares": 100000,
+      "exercisePrice": "1.00",
+      "expiry": "2029-10-04",
+      "source": "0001213900-24-085534"
+    },
+    {
+      "date": "2025-02-19",
+      "underlyingShares": 100000,
+      "exercisePrice": "7.96",
+      "expiry": "2030-02-19",
+      "source": "0001213900-25-016157"
+    }
+  ],
+  "mergerSuccessBonus": {
+    "underlyingShares": 250000,
+    "exercisePrice": "2.37",
+    "source": "0001213900-22-065057",
+    "locator": "F2"
+  },
+  "snapshots": [
+    {
+      "date": "2025-03-21",
+      "source": "0001013762-25-001115",
+      "locator": "selling stockholders F11",
+      "commonShares": 100000,
+      "optionUnderlyingShares": 750000,
+      "unvestedOptionUnderlyingShares": 75000
+    },
+    {
+      "date": "2025-04-21",
+      "source": "0001213900-25-041135",
+      "locator": "ownership F3",
+      "commonShares": 100000,
+      "vestedOptionUnderlyingShares": 675000
+    },
+    {
+      "date": "2026-04-27",
+      "source": "0001213900-26-050296",
+      "locator": "ownership F3",
+      "commonShares": 105530,
+      "vestedOptionUnderlyingShares": 650000
+    }
+  ],
+  "laterRsuGrant": {
+    "date": "2026-04-13",
+    "units": 22123,
+    "source": "0001213900-26-043660",
+    "vesting": "One quarter immediately and one quarter on each of June 30, September 30 and December 31, conditional on service."
+  },
+  "laterOwnershipFilingsListedInFreshOwnerIndex": [
+    {
+      "form": "4",
+      "filingDate": "2026-04-14",
+      "accessionNumber": "0001213900-26-043660"
+    }
+  ],
+  "openQuestions": [
+    "Reconcile the later proxy common balance (105530) and option balance (650000) with the earlier LLC common sale and 750000-option disclosure. No matching 100000-share exercise was located in the retrieved owner index. Different ownership and vesting scopes prevent a simple balance roll-forward.",
+    "Sale F1 says September 9–12; rows include September 15. Use transaction rows for dates and gross proceeds.",
+    "2021 and 2023 option expirations are absent from the XML fields; grant sums are not an inventory at the September sale date."
+  ],
+  "sources": [
+    {
+      "accession": "0001213900-21-058018",
+      "url": "https://www.sec.gov/Archives/edgar/data/1215183/000121390021058018/ownership.xml",
+      "cachePath": "data/people/1215183/form4/2021-11-10_0001213900-21-058018.xml",
+      "sha256": "7949f0d4fc37c00717d2be58ffdf8c098514082ad6d3eaff6e278f78ea3f040a"
+    },
+    {
+      "accession": "0001213900-22-065057",
+      "url": "https://www.sec.gov/Archives/edgar/data/1215183/000121390022065057/ownership.xml",
+      "cachePath": "data/people/1215183/form4/2022-10-19_0001213900-22-065057.xml",
+      "sha256": "b9ce50ad45ede826dc2e7d8d7083220ad03ad3adbe9022bc6926e8baf7119a6f"
+    },
+    {
+      "accession": "0001213900-23-005845",
+      "url": "https://www.sec.gov/Archives/edgar/data/1215183/000121390023005845/ownership.xml",
+      "cachePath": "data/people/1215183/form4/2023-01-30_0001213900-23-005845.xml",
+      "sha256": "d265e32d689e77e504bddd8c666ba1a569e9f6877f370b1d422af1f1bfdb78c2"
+    },
+    {
+      "accession": "0001213900-24-085534",
+      "url": "https://www.sec.gov/Archives/edgar/data/1215183/000121390024085534/ownership.xml",
+      "cachePath": "data/people/1215183/form4/2024-10-04_0001213900-24-085534.xml",
+      "sha256": "0fa1fb26a300dd1a228f7942da768d8fe2df9deb44b74eed3b71e5dfcae135f0"
+    },
+    {
+      "accession": "0001213900-25-016157",
+      "url": "https://www.sec.gov/Archives/edgar/data/1215183/000121390025016157/ownership.xml",
+      "cachePath": "data/people/1215183/form4/2025-02-21_0001213900-25-016157.xml",
+      "sha256": "f3924a424613d674bc4bce014ee315d984092021d49bc3f1ec44f44b4ffcf8b5"
+    },
+    {
+      "accession": "0001213900-25-088596",
+      "url": "https://www.sec.gov/Archives/edgar/data/1215183/000121390025088596/ownership.xml",
+      "cachePath": "data/people/1215183/form4/2025-09-17_0001213900-25-088596.xml",
+      "sha256": "213fe0eb3fd3d9f644384fbb6e2cef41c4e5c790b3bc5d3cc78802fc7abbb5f6"
+    },
+    {
+      "accession": "0001213900-26-043660",
+      "url": "https://www.sec.gov/Archives/edgar/data/1215183/000121390026043660/ownership.xml",
+      "cachePath": "data/people/1215183/form4/2026-04-14_0001213900-26-043660.xml",
+      "sha256": "590ba86d0b3228e9ee6f92c128e30d5bbc156579559938d0db8bc2e8ed6b8842"
+    },
+    {
+      "accession": "0001213900-25-041135",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025041135/ea0241096-01.htm",
+      "cachePath": "data/cases/fagenson/proxy-2025.html",
+      "sha256": "9253936387e2d8b37729eac7df33e308206ab667c95807e0d7575541f4603d29"
+    },
+    {
+      "accession": "0001013762-25-001115",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000101376225001115/ea0235205-s8_quantum.htm",
+      "cachePath": "data/cases/fagenson/s8-2025.html",
+      "sha256": "62cdd25275e6070d05330337025f9c9fe3655d324d4235399771b78ea5397fab"
+    },
+    {
+      "accession": "0001213900-26-050296",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026050296/ea0286926-04.htm",
+      "cachePath": "data/cases/fagenson/proxy-2026.html",
+      "sha256": "7f95c510dc41764573083f231b8dbb81d810eeb504bdd1ea9f63cc44b1c9ef06"
+    },
+    {
+      "accession": "owner-submissions",
+      "url": "https://data.sec.gov/submissions/CIK0001215183.json",
+      "cachePath": "data/cases/fagenson/owner-index-fresh.json",
+      "sha256": "0e9a800281d3980c60b6cfc868729c53cc09c183d4a29ad46a72a59987668d29"
+    }
+  ]
+}

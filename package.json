@@ -1,7 +1,7 @@
 {
   "name": "uncle-watch",
-  "version": "0.4.0",
-  "description": "Who is selling your stock at the top, and how often they've done it before. Insider exit patterns from public SEC filings.",
+  "version": "0.5.0",
+  "description": "Trace SEC Form 4 sales to individual balance footnotes, historical filings and later 8-K disclosures.",
   "type": "module",
   "bin": {
     "uncle": "uncle.mjs"
@@ -9,6 +9,9 @@
   "files": [
     "uncle.mjs",
     "lib/",
+    "cases/001-zero-balance/evidence.json",
+    "cases/002-fagenson/evidence.json",
+    "cases/003-calendar/evidence.json",
     "README.md",
     "LICENSE"
   ],

@@ -81,3 +81,35 @@ test('ambiguous names refuse to pick a person and empty local data has a useful 
   const missing = spawnSync(process.execPath, [script, 'who', 'NOBODY', '--data-dir', join(root, 'empty')], { encoding: 'utf8' });
   assert.equal(missing.status, 1); assert.match(missing.stderr, /no cached insider matches/);
 });
+
+test('a historical cutoff filters the index before applying the XML cap', (t) => {
+  const root = setup(t);
+  const r = spawnSync(process.execPath, [script, 'who', '42', '--as-of', '2025-12-31', '--limit', '5', '--json', '--data-dir', root], { encoding: 'utf8' });
+  assert.equal(r.status, 0, r.stderr);
+  const report = JSON.parse(r.stdout);
+  assert.equal(report.coverage.loadedXmlFilings, 5);
+  assert.equal(report.coverage.filingDateTo, '2025-12-01');
+  assert.equal(report.coverage.omittedFiles.length, 0);
+  assert.ok(report.companies[0].events.every(e => e.date <= '2025-12-31'));
+});
+
+test('case evidence travels with the executable and needs no network or local data', (t) => {
+  const cwd = setup(t);
+  const run = (...args) => spawnSync(process.execPath, [script, ...args], { cwd, encoding: 'utf8', env: { ...process.env, SEC_USER_AGENT: '' } });
+  assert.match(run('case', '1').stdout, /400,000 shares excluded/);
+  assert.equal(JSON.parse(run('case', '1', '--json').stdout).sale.commonSharesAfter, 0);
+  assert.match(run('case', '2').stdout, /95,000 by then, and 100,000/);
+  assert.match(run('case', '3').stdout, /393\/518 calendar days/);
+  const evidence = JSON.parse(run('case', '3', '--json').stdout);
+  assert.equal(evidence.summary.followedByFiling, 16);
+  assert.equal(evidence.summary.distinctNextDates, 4);
+  assert.equal(evidence.summary.matchedSaleDays, 15);
+  assert.equal(evidence.sells.length, 20);
+  assert.equal(evidence.events.length, 22);
+  assert.match(run('case', '4').stderr, /choose case/);
+  assert.match(run('case', '1', '--history').stderr, /not supported/);
+  assert.match(run('story', '../AAA').stderr, /invalid ticker/);
+  assert.match(run('story', 'SYN', '--as-of', '2999-01-01').stderr, /future/);
+  assert.match(run('story', 'SYN').stderr, /SEC_USER_AGENT/);
+  assert.match(run('who', '42', '--limit', '3', '--limit', '5').stderr, /duplicate/);
+});

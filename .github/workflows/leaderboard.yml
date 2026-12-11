@@ -17,8 +17,14 @@ jobs:
         with:
           node-version: 20
       - name: rate the watchlist
+        env:
+          SEC_USER_AGENT: ${{ secrets.SEC_USER_AGENT }}
         run: |
-          set -e
+          set -eu
+          if [ -z "$SEC_USER_AGENT" ]; then
+            echo "::error::Set SEC_USER_AGENT in repository Actions secrets before updating the leaderboard."
+            exit 1
+          fi
           for t in $(grep -v '^#' WATCHLIST); do
             node uncle.mjs rate "$t"
           done
