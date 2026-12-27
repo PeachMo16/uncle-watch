@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // 🐀 uncle — follow the filings, down to the footnote
 // usage:
+//   uncle parallel QUBT      replay case 3 with shifted calendar dates
 //   uncle rate <TICKER>      score a ticker (fetches SEC Form 4s + prices, prints report, writes radar SVG)
 //   uncle who <name|CIK>     observed career + personal historical comparison
 //   uncle actions <TICKER>   the raw feed: every insider transaction, newest first
@@ -15,6 +16,7 @@ import { radarSvg } from './lib/radar.mjs';
 import { buildPersonalHistory } from './lib/history.mjs';
 import { buildStory, storySales } from './lib/story.mjs';
 import { readCase, caseText } from './lib/cases.mjs';
+import { parallelCase, parallelText } from './lib/parallel.mjs';
 import { parseArgs } from './lib/cli-options.mjs';
 
 let parsed;
@@ -138,6 +140,12 @@ function showCase(id) {
   console.log(options.json ? JSON.stringify(data) : caseText(data));
 }
 
+function parallel(ticker) {
+  if (ticker.toUpperCase() !== 'QUBT') throw new Error('parallel uses the offline QUBT case only. Try uncle parallel QUBT');
+  const data = parallelCase(options.offsets);
+  console.log(options.json ? JSON.stringify(data) : parallelText(data));
+}
+
 async function who(q) {
   let cik = /^\d+$/.test(q) ? q : null;
   if (!cik) {
@@ -218,10 +226,12 @@ function tickets() {
   }
 }
 
-const run = { rate, who, actions, tickets, story, case: showCase };
+const run = { rate, who, actions, tickets, story, parallel, case: showCase };
 if (options.help || !cmd || !Object.hasOwn(run, cmd) || (cmd !== 'tickets' && !arg)) {
   console.log('🐀 uncle — insider exit patterns from public SEC filings\n');
   console.log('  uncle case <1|2|3>        offline case file, optional --json');
+  console.log('  uncle parallel QUBT     offline case 3, shift all starts by −7, 0 and +7 calendar days');
+  console.log('                          optional --offsets -14,0,14 (zero always included) --json');
   console.log('  uncle story <TICKER>    sales and 8-K filings, optional --as-of YYYY-MM-DD --json');
   console.log('  uncle rate <TICKER>     uncle rate 0-100, six risk dimensions + buy counter-signal, evidence attached');
   console.log('  uncle who <name|CIK>    observed issuer history + own past vs recent behavior');

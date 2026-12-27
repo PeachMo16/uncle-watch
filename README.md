@@ -1,4 +1,38 @@
-# 🐀 uncle-watch
+# Uncle Watch
+
+I follow insider sales from the transaction row to the footnote, then check what the public could see at the time.
+
+**Which timeline is real?** I took 20 sale rows from QUBT’s Form 4 filings and made two copies. In one copy I moved every sale a week earlier. In the other I moved them a week later. I kept every 8-K filing date fixed.
+
+![Parallel Timelines. A has 17 matches out of 20, B has 16, C has 18.](docs/board.svg)
+
+A lit square means a qualifying 8-K was filed in the next 30 days. Pick A, B or C.
+
+<details>
+<summary><b>Reveal the original</b> · 揭晓原始时间线</summary>
+
+**B is real. Both invented calendars have more matches.**
+
+A starts seven days earlier. C starts seven days later. The two extra squares in C come from [one sale](https://www.sec.gov/Archives/edgar/data/1758009/000121390025046135/ownership.xml) and [another](https://www.sec.gov/Archives/edgar/data/1758009/000121390025046137/ownership.xml) on May 19, 2025. The [June 20 filing](https://www.sec.gov/Archives/edgar/data/1758009/000121390025056038/0001213900-25-056038-index.html) was 32 days away. Move both starting points forward a week and it’s 25 days away. One filing changes two squares.
+
+This exercise uses calendar days, including holidays. It tests how a counting rule behaves. These counts alone cannot establish intent or statistical significance.
+
+**真实时间线是 B。** 两条虚构时间线的命中数都更高。把 5 月 19 日的两行一起往后挪七天，到 6 月 20 日的间隔就从 32 天变成 25 天。同一份公告，点亮两格。[查原始案卷](cases/003-calendar/README.md)
+
+</details>
+
+**[Play offline · 中文 / EN](https://github.com/PeachMo16/uncle-watch/raw/refs/heads/main/docs/parallel.html?download=1)** · [Source data](cases/003-calendar/evidence.json) · [How it works](lib/parallel.mjs)
+
+Save [parallel.html](docs/parallel.html) and open it in a browser. Slide through 61 calendars and inspect each row. Or run from the current checkout with Node.js 18 or later.
+
+```sh
+node uncle.mjs parallel QUBT
+node uncle.mjs parallel QUBT --offsets -14,0,14 --json
+```
+
+This command uses the bundled QUBT case. It accepts whole calendar days from −547 to +547, always includes the original, and excludes rows without a complete 30-day window from each denominator. Run `node scripts/parallel-exhibit.mjs` followed by `node scripts/parallel-board.mjs` to redraw the exhibit and the board.
+
+## Three cases from the same filings
 
 **When a Form 4 says zero, what did the seller keep?**
 
@@ -18,8 +52,7 @@ follows from the timing. For research only. No investment advice.
 
 ## Try a case
 
-Node.js 18 or later, zero runtime dependencies. The first command downloads the GitHub
-release. The cases then run offline without a contact address or a data directory.
+Node.js 18 or later, zero runtime dependencies. The first command downloads v0.5.0, which predates the parallel command. The cases then run offline without a contact address or a data directory.
 The older npm registry version lacks these commands.
 
 ```sh
