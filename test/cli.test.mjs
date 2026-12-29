@@ -1,3 +1,4 @@
+import { fileURLToPath } from 'node:url';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { cpSync, existsSync, mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -5,7 +6,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
 
-const script = new URL('../uncle.mjs', import.meta.url).pathname;
+const script = fileURLToPath(new URL('../uncle.mjs', import.meta.url));
 function setup(t) {
   const root = mkdtempSync(join(tmpdir(), 'uncle-cli-'));
   t.after(() => rmSync(root, { recursive: true, force: true }));

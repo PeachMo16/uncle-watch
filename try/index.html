@@ -860,8 +860,11 @@ function pairView(c) {
   const p=c.previous,n=c.next,a=p.rows.at(-1),b=n.rows[0];
   const reverse=p.filingDate>n.filingDate;
   const gap=c.delta?tr(`${c.delta<0?'少':'多'}了 ${number(Math.abs(c.delta))} 股`,`${number(Math.abs(c.delta))} ${Math.abs(c.delta)===1?'share':'shares'} ${c.delta<0?'fewer':'more'}`):tr('两张表对上了','The balances agree');
-  const later=result.forms.filter(f=>f.filingDate>[p.filingDate,n.filingDate].sort()[1] &&
-    f.owners.some(o=>o.cik===c.owner.cik)).sort((l,r)=>r.filingDate.localeCompare(l.filingDate));
+  const through=p.filingDate>n.filingDate?p.filingDate:n.filingDate;
+  const newer=result.forms.filter(f=>f.filingDate>through).sort((l,r)=>r.filingDate.localeCompare(l.filingDate));
+  const same=f=>f.owners.some(o=>o.cik===c.owner.cik);
+  const later=newer.filter(same);
+  const others=newer.filter(f=>!same(f)&&f.owners.length&&f.owners.every(o=>o.cik));
   const showFootnote=(record,row)=>{
     const f=byNumber(record.accession);
     return footnotes(f,row.balanceNotes.map(v=>v.id),row.balanceNotes.map(v=>v.id));
@@ -894,7 +897,12 @@ function pairView(c) {
     ${reverse?`<p class="flag">${tr('申报顺序与交易顺序相反，先核对修订记录。','Filing order differs from trade order. Check amendments first.')}</p>`:''}
     ${gapLead(c)}
     ${c.coverageIssues.some(s=>!s.startsWith('filing order'))?`<p class="small">${tr('这段时间可能还有其他申报。','The interval may contain other filings.')}</p>`:''}
-    ${c.delta?`<details><summary>${tr('后来还有申报吗？','Any later filings?')}</summary>
+    ${c.delta?`<details id="followUp"><summary>${tr('后来还有申报吗？','Any later filings?')}</summary>
+        <p class="small">${tr('只看 '+through+' 之后、截至 '+cutoff+' 的记录。','After '+through+' through '+cutoff+'.')}</p>
+        ${others.length?`<p class="small" id="otherOwners">${tr(
+          '有 '+others.length+' 份属于其他申报人，不能用来核对这笔余额。例如 ',
+          others.length+' filing'+(others.length===1?' is':'s are')+' for different owners. Their balances cannot explain this gap. For example, ')}
+          ${esc(ownerName(others[0]))} · ${fileLink(others[0])}</p>`:''}
         <p class="small">${tr(`此人之后的申报有 ${later.length} 份。只列本次读到的，差额仍待核实。`,`${later.length} later filings for this owner in this set. The gap remains open.`)}</p>
         ${later.map(f=>`<div class="row">${fileLink(f)}<button class="flat" data-read="${esc(f.accession)}">${tr('查这一份','Read')}</button></div>`).join('')}
         ${data.records||data.live?`<button data-live="${esc(data.ticker)}">${tr('查到今天','Check through today')}</button>`:''}

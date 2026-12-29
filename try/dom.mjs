@@ -27,6 +27,10 @@ function open(url){
   assert.match(txt('#answer h1'),/少了 1 股/);
   assert.match(txt('#answer'),/34,675/);
   assert.match(txt('#answer'),/34,674/);
+  assert.match(txt('#followUp'),/2026-06-10.*2026-08-20/);
+  assert.match(txt('#otherOwners'),/属于其他申报人/);
+  assert.ok(!txt('#otherOwners').includes('Fitzgerald'));
+  assert.ok(q('#otherOwners a').href.startsWith('https://www.sec.gov/Archives/'));
   assert.deepEqual([...w.document.querySelectorAll('.calc .difference')].map(el=>
     [el.textContent,el.style.getPropertyValue('--digits')]),[['34,675','1'],['34,674','1']]);
   assert.equal(txt('.calc:last-child .basis'),'43,882 − 9,208');
@@ -45,6 +49,7 @@ function open(url){
     assert.equal(panel.hidden,true);
   }
   q('#pair').selectedIndex=1;q('#pair').dispatchEvent(new w.Event('change'));
+  assert.equal(q('#followUp'),null);
   assert.equal(q('.calc .difference'),null);
   q('#pair').selectedIndex=0;q('#pair').dispatchEvent(new w.Event('change'));
   assert.match(txt('#answer'),/只算卖出0/);
