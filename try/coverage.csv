@@ -1,0 +1,6 @@
+ticker,asOf,listed,missing,otherIssuer,observed,undated,comparisons,gaps,exclusions,reversed,verifiedFalsePositives
+GOOG,2026-09-03,530,321,9,200,0,0,0,194,0,
+IONQ,2026-08-28,208,8,0,200,0,117,5,51,2,
+POET,2026-08-14,0,0,0,0,0,0,0,0,0,
+QUBT,2026-08-24,73,0,0,73,0,17,2,35,0,
+RGTI,2026-08-20,155,0,0,155,0,109,1,23,0,

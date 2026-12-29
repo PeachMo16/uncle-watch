@@ -1,0 +1,61 @@
+// Optional Playwright smoke test. No network or writes to the source tree.
+import assert from 'node:assert/strict';
+import {createRequire} from 'node:module';
+import {readPack} from './build.mjs';
+const {chromium}=createRequire(import.meta.url)(process.env.PLAYWRIGHT_MODULE||'playwright');
+const {sample}=readPack();
+const browser=await chromium.launch({headless:true,channel:process.env.CHANNEL||undefined});
+const file=new URL('index.html',import.meta.url);
+try{
+  const errors=[];
+  for(const width of [320,390,820,1280]){
+    const page=await browser.newPage({viewport:{width,height:860},offline:true});
+    page.on('pageerror',e=>errors.push(e.message));
+    page.on('request',r=>{if(!/^(file|blob):/.test(r.url()))errors.push(r.url())});
+    await page.goto(file.href);
+    const text=s=>page.locator(s).textContent();
+    const fits=async()=>assert(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth),'overflow '+width);
+    assert.match(await text('#answer h1'),/少了 1 股/);
+    await fits();
+    await page.click('#answer details summary');
+    await page.click('#lang');
+    assert.match(await text('#answer h1'),/1 share fewer/);
+    await fits();
+    await page.click('[data-t="QUBT"]');
+    await page.selectOption('#pair',{index:1});
+    assert.match(await text('#answer'),/727,876 shares/);
+    await fits();
+    await page.click('#upload');
+    await page.click('#example');
+    assert.match(await text('#answer h1'),/1 share fewer/);
+    await page.click('#batch > summary');
+    await page.click('#restore');
+    assert.match(await text('#simulate'),/Both pairs reconcile/);
+    await fits();
+    await page.click('#notes > summary');
+    assert.match(await text('#proxies'),/700/);
+    await fits();
+    await page.fill('#xml',sample[0].xml);
+    await page.click('#paste');
+    await page.click('#addDate');
+    await page.fill('input[data-date="0"]','2026-01-05');
+    await page.click('#compare');
+    assert.match(await text('#answer'),/34,675/);
+    await page.setInputFiles('#files',sample.map(s=>({name:s.name,mimeType:'application/xml',buffer:Buffer.from(s.xml)})));
+    await page.waitForSelector('#pair');
+    assert.match(await text('#answer h1'),/1 share fewer/);
+    const download=page.waitForEvent('download');
+    await page.click('#export');
+    assert((await download).suggestedFilename().endsWith('.json'));
+    await page.goto(file.href+'?ticker=QUBT&asof=2026-03-11&lang=en#search');
+    assert.equal(await page.inputValue('#ticker'),'QUBT');
+    assert.match(await text('#answer'),/Through 2026-03-11/);
+    await page.fill('#ticker','TEST');
+    await page.click('#go');
+    assert.match(await text('#notice'),/TEST/);
+    await fits();
+    await page.close();
+    console.log('Offline Chromium passed at width',width);
+  }
+  assert.deepEqual(errors,[]);
+}finally{await browser.close()}

@@ -17,6 +17,8 @@ import { buildPersonalHistory } from './lib/history.mjs';
 import { buildStory, storySales } from './lib/story.mjs';
 import { readCase, caseText } from './lib/cases.mjs';
 import { parallelCase, parallelText } from './lib/parallel.mjs';
+import { reconcileFile, renderAudit } from './lib/reconcile.mjs';
+import { traceBalances, traceText } from './lib/trace.mjs';
 import { parseArgs } from './lib/cli-options.mjs';
 
 let parsed;
@@ -39,16 +41,17 @@ async function loadFilings(ticker) {
   const dir = `${options.dataDir}/${T}`;
   mkdirSync(dir, { recursive: true });
   const { cik, name } = await tickerToCik(T, options);
-  const sub = await getSubmissions(cik, `${dir}/submissions.json`, { history: options.history || Boolean(options.asOf) });
+  const sub = await getSubmissions(cik, `${dir}/submissions.json`, { history: options.history || Boolean(options.asOf), offline: options.offline });
   if (!options.json) process.stdout.write(`${name} (CIK ${cik}) · fetching Form 4s`);
-  const { files, fetched, coverage } = await fetchOwnershipXmls(sub, dir, { forms: ['4', '4/A'], cap: options.cap ?? 200, asOf: options.asOf });
+  const { files, fetched, coverage } = await fetchOwnershipXmls(sub, dir, { forms: ['4', '4/A'], offline: options.offline, cap: options.cap ?? 200, asOf: options.asOf });
   // a company's EDGAR feed also lists Form 4s it filed as a *shareholder* of other companies — keep only filings where it is the issuer
-  const filings = dedupeAmendments(parseFiles(files).filter((f) => !f.issuerCik || f.issuerCik === cik));
+  const original = parseFiles(files).filter((f) => !f.issuerCik || f.issuerCik === cik);
+  const filings = dedupeAmendments(original);
   if (!options.json) {
     console.log(` — ${filings.length} filings (${fetched} new)`);
     printCoverage(coverage);
   }
-  return { T, dir, name, sub, filings, coverage };
+  return { T, dir, name, sub, filings, original, coverage };
 }
 
 async function loadTicker(ticker) {
@@ -133,6 +136,32 @@ async function story(ticker) {
   console.log('  Excluded: ' + excluded.planIndicated + ' plan indicated, ' + excluded.unknownPlan + ' unknown plan, ' +
     excluded.outsidePeriod + ' outside period, ' + excluded.invalidDates + ' invalid dates.');
   console.log('  Timing alone cannot establish knowledge or intent. Source indexes and all filings → ' + output);
+}
+
+async function trace(ticker) {
+  if (options.asOf > new Date().toISOString().slice(0, 10)) throw new Error('trace cutoff cannot be in the future');
+  const { T, dir, original, coverage } = await loadFilings(ticker);
+  const report = { ticker: T, offline: Boolean(options.offline), coverage,
+    ...traceBalances(original, { asOf: options.asOf, coverage }) };
+  const json = JSON.stringify(report, null, 2);
+  if (options.json) return console.log(json);
+  const path = dir + '/trace-' + report.asOf + '.json';
+  writeFileSync(path, json + '\n');
+  console.log(traceText(report));
+  console.log('All comparisons, sources and exclusions → ' + path);
+}
+
+function reconcile(input) {
+  const symbol = input.toUpperCase();
+  let data;
+  if (['QUBT', 'IONQ', 'RGTI'].includes(symbol)) {
+    const { snapshots } = readCase('4');
+    data = { snapshots: snapshots.filter(s => s.ticker === symbol) };
+  } else {
+    if (!input.endsWith('.json')) throw new Error('choose QUBT, IONQ, RGTI or a local .json file');
+    data = reconcileFile(JSON.parse(readFileSync(input, 'utf8')));
+  }
+  console.log(options.json ? JSON.stringify(data) : renderAudit(data));
 }
 
 function showCase(id) {
@@ -226,10 +255,12 @@ function tickets() {
   }
 }
 
-const run = { rate, who, actions, tickets, story, parallel, case: showCase };
+const run = { rate, who, actions, tickets, story, trace, parallel, reconcile, case: showCase };
 if (options.help || !cmd || !Object.hasOwn(run, cmd) || (cmd !== 'tickets' && !arg)) {
   console.log('🐀 uncle — insider exit patterns from public SEC filings\n');
-  console.log('  uncle case <1|2|3>        offline case file, optional --json');
+  console.log('  uncle trace <TICKER>    compare Form 4 balances, optional --as-of YYYY-MM-DD --offline --json');
+  console.log('  uncle reconcile <TICKER|file.json>   offline ownership checks, optional --json');
+  console.log('  uncle case <1|2|3|4>      offline case file, optional --json');
   console.log('  uncle parallel QUBT     offline case 3, shift all starts by −7, 0 and +7 calendar days');
   console.log('                          optional --offsets -14,0,14 (zero always included) --json');
   console.log('  uncle story <TICKER>    sales and 8-K filings, optional --as-of YYYY-MM-DD --json');
@@ -238,7 +269,7 @@ if (options.help || !cmd || !Object.hasOwn(run, cmd) || (cmd !== 'tickets' && !a
   console.log('  uncle actions <TICKER>  raw insider transaction feed');
   console.log('  uncle tickets           leaderboard of rated tickers');
   console.log('\n  who: --as-of YYYY-MM-DD --recent-days 90 --limit all --json');
-  console.log('  rate, actions, story: --history --limit all (default: recent list, max 200 XML filings)');
+  console.log('  rate, actions, story, trace: --history --limit all (default: recent list, max 200 XML filings)');
   console.log('  live commands: set SEC_USER_AGENT to your name and contact email\n  data commands: --data-dir <directory>');
   process.exit(options.help ? 0 : 1);
 }

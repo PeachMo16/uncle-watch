@@ -1,4 +1,5 @@
 // Build the standalone exhibit from case 003. No network access or browser dependencies.
+import { withMouse } from './mouse.mjs';
 import { readFileSync, mkdirSync, writeFileSync } from 'node:fs';
 import { parallelCase } from '../lib/parallel.mjs';
 
@@ -65,7 +66,7 @@ function skyline() {
   return [...paints].map(([fill, parts]) => `<path fill="${fill}" d="${parts.join('')}"/>`).join('\n');
 }
 
-const html = readFileSync(here('parallel-template.html'), 'utf8')
+const html = withMouse(readFileSync(here('parallel-template.html'), 'utf8'))
   .replace('<!-- SKYLINE -->', skyline)
   .replace('/* CASE_003 */', () => JSON.stringify(data).replaceAll('<', '\\u003c'));
 const target = here('../docs/parallel.html');

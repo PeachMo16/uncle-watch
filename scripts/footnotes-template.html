@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Uncle Watch · The last digit</title>
+<style>
+/* MOUSE */
+:root{--ink:#0b1426;--panel:#14253f;--line:#30486a;--text:#edf5ff;--dim:#b7cbe7;--ice:#8fdcff;--gold:#ffdf90;--mono:ui-monospace,"SFMono-Regular",Menlo,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(177deg,#132745,#0d1c34 40%,var(--ink) 90%);min-height:100vh;color:var(--text);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+main{width:min(920px,92vw);margin:auto;padding-bottom:44px}
+header,nav,.tabs,.hero,.row,.sum,.meta,.result,.legend{display:flex;align-items:center;gap:8px}
+header,.tabs,.hero,.row,.sum,.meta,.result,.legend{justify-content:space-between}
+header{height:68px;font:800 15px var(--mono);letter-spacing:1.5px}
+button,a,summary{color:inherit;cursor:pointer;font:inherit;touch-action:manipulation}
+a{text-underline-offset:3px;color:var(--ice)}a:hover{color:var(--gold)}
+button{border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:10px 15px;font-weight:700}
+#lang{font:600 14px var(--mono);padding:8px 12px}
+button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+:focus-visible{outline:3px solid var(--ice);outline-offset:3px}
+article :focus-visible{outline-color:#213a8e}
+button:hover{box-shadow:inset 0 0 0 2px #98bdff}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,4.8vw,48px);line-height:1.08;letter-spacing:-.04em;text-shadow:0 3px #152852}
+.hero{position:relative;isolation:isolate;overflow:hidden;border-radius:14px;border:1px solid var(--line);padding:10px 5% 10px 3.5%;background:linear-gradient(98deg,#10203d 12%,#1b325fba 58%,transparent 87%),linear-gradient(175deg,#101e3b 18%,#233e6a 68%,#786b96)}
+.hero:before{position:absolute;content:"";inset:0;z-index:-1;background:radial-gradient(circle at 96% 18%,#fff8cb 1px,transparent 2px),radial-gradient(circle at 70% 25%,#fffadc 1px,transparent 2px),radial-gradient(circle at 90% 38%,#fff8cb 1px,transparent 2px),radial-gradient(circle at 78% 65%,#fff 1px,transparent 2px),radial-gradient(ellipse 13% 5% at 88% 91%,#3930688a,transparent)}
+.hero:after{content:"";position:absolute;bottom:0;left:0;right:0;height:11px;border-top:3px solid #7696b5;background:#0b172c;z-index:-1}
+.hero p{margin-bottom:8px;font:700 13px/1.4 var(--mono);letter-spacing:.06em;color:var(--gold)}
+.hero{min-height:122px}.hero .desk{align-self:flex-end}.hero>div:first-child{padding-bottom:6px}
+.tabs{margin:18px 0;flex-wrap:wrap;gap:12px}
+#companies{gap:6px;font:700 16px var(--mono)}
+#dates{gap:4px;flex-wrap:wrap}#dates button{font-size:14px;padding:8px 10px;background:none;border-color:transparent;color:var(--dim)}
+#dates button[aria-pressed=true]{background:#244361;border-color:#7197b8;color:white}
+.spread{display:grid;align-items:start;grid-template-columns:1fr 1.08fr;gap:16px}
+.sheet,article{border-radius:14px;min-width:0;box-shadow:0 3px #0b1741}
+.sheet{padding:14px 12px 9px;background:var(--panel);border:1px solid var(--line)}
+.kicker{font:600 13px/1.6 var(--mono);color:var(--dim);margin:0 9px 10px}
+.row{border:1px solid transparent;background:none;border-radius:6px;border-top-color:#2f4a6c;width:100%;padding:11px 9px;font:500 15px/1.4 var(--mono);text-align:left}
+.row span:nth-child(2){margin-left:auto}.row span:last-child{text-align:center;width:1.4em;font-weight:bold;color:var(--ice)}
+.row[data-state=gap] span,.row[data-state=gap] span:last-child{color:var(--gold)}
+.row[data-state=skip] span:last-child{color:var(--dim)}
+.row[aria-pressed=true]{background:#9fe9de;border-color:#9fe9de}
+.row[data-state=gap][aria-pressed=true]{background:var(--gold);border-color:var(--gold)}
+.row[aria-pressed=true] span,.row[aria-pressed=true] span:last-child{color:var(--ink);font-weight:700}
+.row[aria-pressed=true]+.row{border-top-color:transparent}
+.row:nth-last-child(2){border-top-style:dashed;border-top-color:#98afdc}
+.legend{margin:12px 9px 6px;color:var(--dim);font-size:13px}
+aside{min-width:0;position:sticky;top:10px}
+article{padding:21px;background:#f6f8ff;color:#1a2d5b;scroll-margin:12px}
+article a{color:#21448c}article a:hover{color:#96381c}
+.meta{font:600 13px/1.5 var(--mono);color:#425983;flex-wrap:wrap}
+h2{font-size:23px;margin:10px 0 3px}
+.sum{padding:7px 0;gap:6px;font-size:15px}
+.sum b{font:600 16px var(--mono)}.total{border-top:1px dashed #99a6ca;margin-top:5px}
+.result{margin-top:8px;padding:12px 14px;border-radius:9px;background:#c6f4e5;font-weight:700;font-size:17px}
+.result.gap{color:#703816;background:#ffe0a0}.result.skip{background:#e7eaf4;color:#48567e}
+.result b{font:800 28px/1.2 var(--mono);letter-spacing:-.04em}
+article p{margin-top:8px;font-size:14px;color:#425983}
+table{width:100%;margin-top:16px;border-collapse:collapse;font:500 13px/1.55 var(--mono);font-variant-numeric:tabular-nums}
+caption{text-align:left;font:700 14px/1.5 system-ui;margin-bottom:4px}
+td,th{text-align:right;padding:5px 3px;white-space:nowrap}
+tr>*:first-child{text-align:left}.chosen{background:#ffebbf}
+th{font:600 12px/1.55 system-ui}td:last-child{font-weight:750}
+#context{margin-top:14px;color:var(--dim);font-size:14px}
+summary{font-size:15px;font-weight:650;color:var(--ice);padding:10px 0}
+#why p+p{margin-top:9px}#why table{margin:4px 0 10px}
+footer{color:var(--dim);font-size:14px;margin-top:20px}
+@media(max-width:760px){
+  header{height:55px;font-size:13px}
+  .hero{padding:10px 3% 10px 5%}.hero p{font-size:12px}
+  .hero{min-height:106px}
+  .tabs{margin:14px 0;gap:8px}
+  .spread{grid-template-columns:1fr;gap:12px}
+  aside{position:static;grid-row:1}
+  article{padding:16px}h2{font-size:20px;margin-top:5px}
+  .sheet{padding:10px}.row{font-size:14px}
+  #context{margin:5px 0 0;padding:0 3px}
+  .sum{padding:5px 0}.result{padding:9px 12px}
+  nav button{padding:9px 12px}#dates button{font-size:13px;padding:8px 6px}
+}
+@media(max-width:480px){
+  .hero{gap:0;min-height:98px}.hero .desk{align-self:end}.hero p{font-size:11px;letter-spacing:0}
+  h1{font-size:clamp(22px,6.8vw,32px);text-wrap:balance}
+  .tabs{display:block}#dates{margin-top:7px;gap:3px}
+  #companies button{flex:1}
+  #dates button{font-size:clamp(11px,3.25vw,14px);padding:8px 4px}
+  #dates button:not(:only-child){flex:1}
+  .sum{font-size:14px}.sum b{font-size:15px}
+  table{font-size:clamp(11px,3.25vw,13px)}th{font-size:11px}
+  .meta{font-size:12px}
+}
+@media(max-width:360px){
+  article{padding:12px}.sheet{padding:8px}.row{padding:11px 6px}
+  .meta{font-size:11px}td,th{padding:5px 1px}
+  .hero{min-height:95px}
+}
+</style>
+</head>
+<body><main>
+<header>UNCLE WATCH　/　04<button id="lang">中文</button></header>
+<div class="hero">
+  <div><p id="lead"></p><h1 id="title"></h1></div>
+  <!-- DESK -->
+</div>
+<div class="tabs"><nav id="companies" aria-label="Issuer"></nav><nav id="dates" aria-label="Filing"></nav></div>
+<div class="spread">
+  <section class="sheet"><div id="heading" class="kicker"></div><div id="ledger"></div><div class="legend" id="legend"></div></section>
+  <aside>
+    <article id="detail" aria-live="polite" aria-atomic="true"></article>
+    <details id="context"><summary id="topic"></summary><div id="why"></div></details>
+  </aside>
+</div>
+<footer id="footer"></footer>
+</main>
+<script type="application/json" id="evidence">@@DATA@@</script>
+<script>
+const $ = id => document.getElementById(id);
+const { snapshots, context } = JSON.parse($('evidence').textContent);
+const companies = [...new Set(snapshots.map(s=>s.ticker))];
+let zh = location.hash === '#zh', current = snapshots.findIndex(s=>s.ticker==='IONQ'), selected = 'note';
+const t = (en,cn)=>zh ? cn : en;
+const n = x => x===null ? '—' : x.toLocaleString('en-US');
+const link = (url,label)=>'<a target="_blank" rel="noopener noreferrer" href="'+url+'">'+label+' ↗</a>';
+function button(parent,text,active,action) {
+  const b=document.createElement('button');
+  b.textContent=text; b.setAttribute('aria-pressed',String(active));
+  b.onclick=action; $(parent).append(b);
+  return b;
+}
+// Compare the selected item through each version, using the same row label.
+function compareVersions(s,focus) {
+  const versions=snapshots.filter(f=>f.ticker===s.ticker).sort((a,b)=>a.filed.localeCompare(b.filed));
+  if(versions.length<2) return '';
+  const heading=[t('Filed','申报日'),t('Printed','表列'),focus.id==='sum'?t('Subtotal','个人合计'):t('Note sum','脚注合计'),t('Gap','差额')];
+  const body=versions.map(v=>{
+    const row=focus.id==='sum'?{total:v.group.total,check:v.group.rollupCheck}:
+      focus.id==='note'?v.group:v.rows.find(r=>r.name===focus.id);
+    const checked=row && row.check.state!=='skip';
+    return '<tr'+(v===s?' class="chosen" aria-current="true"':'')+'><th scope="row">'+link(v.url,v.filed.slice(5))+'</th><td>'+
+      n(row?.total??null)+'</td><td>'+n(checked?row.check.sum:null)+'</td><td>'+n(checked?row.check.gap:null)+'</td></tr>';
+  }).join('');
+  return '<table class="versions"><caption>'+focus.name+' · '+t('Across filings','版本对照')+'</caption><thead><tr>'+
+    heading.map(x=>'<th scope="col">'+x+'</th>').join('')+'</tr></thead><tbody>'+body+'</tbody></table>';
+}
+let settle;
+function react(state,changed) {
+  const sprite=document.querySelector('[data-mouse]');
+  clearTimeout(settle);
+  if (!changed) {sprite.dataset.mouse=state==='skip'?'sleep':'idle';return;}
+  sprite.dataset.mouse={match:'inspect',gap:'jump',skip:'sleep'}[state];
+  if(state!=='skip') settle=setTimeout(()=>sprite.dataset.mouse='idle',1100);
+}
+function draw(changed=false) {
+  const s=snapshots[current], g=s.group;
+  const names={common:t('Common shares','普通股'),options:t('Shares under options','期权对应股数'),trust:t('Trust','信托持股'),warrants:t('Warrants','认股权证对应股数'),rsus:t('RSUs','限制性股票单位对应股数')};
+  document.documentElement.lang=zh?'zh-CN':'en';
+  $('lang').textContent=t('中文','EN');
+  $('title').textContent=t('Do the footnotes add up?','脚注对得上吗？');
+  document.title=$('title').textContent+' · Uncle Watch';
+  $('companies').setAttribute('aria-label',t('Ticker','股票代码'));
+  $('dates').setAttribute('aria-label',t('Filing','申报版本'));
+  $('lead').textContent=t('2026 · 5 SEC FILINGS','2026 · 5 份 SEC 文件');
+  const labels={gap:t('Gap','有差额'),match:t('Match','吻合'),skip:t('Skipped','未核算')};
+  $('legend').innerHTML=['✓ '+labels.match,'! '+labels.gap,'— '+labels.skip].map(label=>'<span>'+label+'</span>').join('');
+  for (const id of ['companies','dates','ledger']) $(id).replaceChildren();
+  for (const c of companies) button('companies',c,c===s.ticker,()=>{
+    current=snapshots.findIndex(f=>f.ticker===c&&f.form==='DEF 14A');
+    selected=c==='QUBT'?'Shabani':'note';$('context').open=false;draw(true);$('companies').querySelector('[aria-pressed=true]').focus();
+  });
+  snapshots.forEach((f,i)=>{
+    if(f.ticker!==s.ticker) return;
+    const label=f.form==='DEF 14A'?t('Final','正式稿'):f.form==='PRE 14A'?t('Draft','初稿'):t('Revised','修订稿');
+    button('dates',f.filed.slice(5)+' · '+label,i===current,()=>{
+      current=i;draw(true);$('dates').querySelector('button[aria-pressed=true]').focus();
+    });
+  });
+  $('heading').textContent=t('Shares as of ','持股日期 ')+s.asOf+t('',' · 股数');
+  const entries=[...s.rows.map(r=>({...r,id:r.name})),
+    {id:'sum',name:t('Group ∑','按人汇总'),total:g.total,check:g.rollupCheck},
+    {...g,id:'note',name:t('Group note','总计脚注')}];
+  const focus=entries.find(r=>r.id===selected);
+  for (const r of entries) {
+    const b=button('ledger','',r===focus,()=>{
+      selected=r.id;draw(true);
+      $('ledger').querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      if(window.innerWidth<=760) $('detail').scrollIntoView({block:'nearest'});
+    });
+    b.className='row'; b.dataset.state=r.check.state;
+    b.setAttribute('aria-label',[r.name,n(r.total),labels[r.check.state]].join(' · '));
+    for (const label of [r.name,n(r.total),{gap:'!',match:'✓',skip:'—'}[r.check.state]]) {
+      const span=document.createElement('span');span.textContent=label;b.append(span);
+    }
+  }
+  const c=focus.check;
+  $('clue').textContent=focus.id==='sum'?'∑':focus.note?'#'+focus.note:'—';
+  react(c.state,changed);
+  const line=(key,val,rule='')=>'<div class="sum '+rule+'"><span>'+key+'</span><b>'+n(val)+'</b></div>';
+  const terms=focus.id==='sum' ? line(t('Subtotal','小计')+' ('+g.numericCount+'/'+g.count+')',g.numericSubtotal):
+    Object.entries(focus.parts||{}).map(([k,x])=>line(names[k],x)).join('');
+  const note=focus.note?' · '+t('Note ','脚注 ')+focus.note:'';
+  const reason=focus.id==='sum'?t('13 of 14 values sum to the printed total. Frankola’s dash is unknown.','13 行小计等于总计。Frankola 一栏是横杠，数值未知。'):
+    focus.total===null?t('The filing shows a dash. Value unknown.','原表为横杠，数值未知。'):
+    t('No separate breakdown.','无独立明细。');
+  const result=c.state==='skip'?'—':n(c.gap);
+  const verdict=c.state==='match'?'✓ '+t('Gap','差额'):labels[c.state];
+  const source=link(s.url,t(s.pages.includes('–')?'SEC pp. ':'SEC p. ','SEC 第 ')+s.pages+t('',' 页'));
+  $('detail').innerHTML='<div class="meta"><span>'+s.form+' · '+s.filed+'</span><span id="source">'+source+'</span></div>'+
+    '<h2>'+focus.name+note+'</h2>'+terms+
+    line(t('Printed total','表列股数'),focus.total,'total')+
+    (c.state==='skip'||focus.id==='sum'?'':line('− '+t('Note sum','脚注合计'),c.sum))+
+    '<div class="result '+c.state+'"><span>'+verdict+'</span><b>'+result+'</b></div>'+
+    (c.state==='skip'?'<p>'+reason+'</p>':'')+compareVersions(s,focus);
+  let why,topic;
+  if (s.ticker==='QUBT') {
+    const draft=snapshots.find(v=>v.ticker===s.ticker && v.form==='PRE 14A');
+    const draftRow=draft.rows.find(r=>r.name===focus.id);
+    const delta=focus.total-(draftRow??draft.group).total;
+    topic=t('Since the draft','表列较初稿')+'  '+(delta>0?'+':'')+n(delta)+t(' shares',' 股');
+    why='<p>'+t('Five rows gained 5,530 shares each. Four notes changed. Shabani’s stayed the same.',
+      '5 行各增加 5,530 股。4 条脚注更新，Shabani 的没变。')+'</p><p>'+
+      t('All three tables refer to April 27. Shares outstanding for this filing’s percentages are dated ',
+        '三版持股日均为 4 月 27 日。本版持股比例使用的流通股日期为 ')+s.outstanding.date+t('.','。')+'</p><p>'+
+      link(context.grant.url,t('Grant','授予文件'))+' · 22,123 ÷ 4 = 5,530.75'+
+      t('. Rounding unspecified. This similarity cannot establish the cause.','。取整方式未知，无法据此推断差额成因。')+'</p>';
+  } else if (s.ticker==='IONQ') {
+    topic=t('Direct shares · 13 notes vs. note 15','直接持股 · 13 条个人脚注与总计脚注 15');
+    why='<table><thead><tr><th scope="col">'+t('Shares','股数')+'</th><th scope="col">'+t('13 notes','13 条个人脚注')+'</th><th scope="col">'+t('Note 15','总计脚注 15')+
+      '</th></tr></thead><tbody>'+['common','options'].map(k=>'<tr><th scope="row">'+(k==='common'?t('Direct','直接持股'):t('Options','期权对应'))+
+      '</th><td>'+n(s.rows.reduce((sum,r)=>sum+(r.parts?.[k]??0),0))+'</td><td>'+n(g.parts[k])+'</td></tr>').join('')+
+      '</tbody></table><p>'+t('All 13 numeric rows match their notes. Frankola’s dash is unknown.','13 个数字行均与脚注吻合。Frankola 一栏为横杠，数值未知。')+'</p>';
+  } else {
+    topic=t('10 checks match','10 项均吻合');
+    why='<p>'+t('8 individual rows, their sum and the group note’s 4 components agree.','8 个个人行、个人合计及总计脚注的 4 项明细均吻合。')+'</p>';
+  }
+  $('topic').textContent=topic;
+  $('why').innerHTML=why;
+  $('footer').textContent=t('Arithmetic alone cannot verify actual holdings or intent.','仅靠算术无法确认实际持股或动机。');
+}
+$('context').ontoggle=()=>{if($('context').open)react('match',true)};
+$('lang').onclick=()=>{zh=!zh;draw()};draw();
+</script></body></html>

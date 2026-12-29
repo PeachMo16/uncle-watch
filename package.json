@@ -12,6 +12,7 @@
     "cases/001-zero-balance/evidence.json",
     "cases/002-fagenson/evidence.json",
     "cases/003-calendar/evidence.json",
+    "cases/004-footnotes/evidence.json",
     "README.md",
     "LICENSE"
   ],

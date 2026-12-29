@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Uncle Watch · 核对持股变化</title>
+<style>
+:root{--bg:#f8f7f1;--ink:#172f34;--muted:#4c6267;--line:#cbd6cf;--link:#076756;--mark:#fce6a4;--soft:#e9f4ed}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--bg);font:16px/1.55 system-ui,-apple-system,"PingFang SC",sans-serif;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+main{max-width:760px;margin:auto;padding:16px clamp(12px,4vw,30px) 60px}
+header,.bar,.row,.tags{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+header,.row{justify-content:space-between}
+header{padding-bottom:14px;border-bottom:1px solid var(--line)}
+header>a,header>strong{font-weight:750}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(23px,4vw,32px);letter-spacing:-.03em;line-height:1.25}
+h2{font-size:19px;line-height:1.4}
+h3{font-size:16px}
+p+p{margin-top:8px}
+:is(button,input,textarea,select){font:inherit;max-width:100%;color:inherit;border:1px solid #81978f;border-radius:9px;background:white;padding:8px 12px;min-height:44px;min-width:0}
+button,summary,select{cursor:pointer}
+button:hover{background:var(--soft)}
+button.primary{background:var(--link);color:white;border-color:var(--link);font-weight:650}
+button.primary:hover{background:#08463e}
+button.flat,.tags button{background:none;color:var(--link);border:none;text-decoration:underline;text-underline-offset:.2em;min-height:38px;padding:6px}
+input[type=date]{appearance:none}
+button:disabled{opacity:.55;cursor:progress}
+:focus-visible{outline:3px solid #1367a2;outline-offset:3px}
+a{color:var(--link);text-underline-offset:3px;text-decoration-thickness:1px}
+small,.small,.meta{color:var(--muted);font-size:14px}
+label{display:block;font-size:14px;color:var(--muted)}
+label input,label select{display:block;width:100%;font-size:16px;color:var(--ink);margin-top:4px}
+summary{font-weight:630;padding:12px 0}
+details{border-bottom:1px solid var(--line)}
+details[open]{padding-bottom:16px}
+details>section,details>p,details>label,details>div,details>button{margin-top:9px}
+#search{margin:18px 0 0}
+#search .bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+#ticker{width:100%}
+.tags{gap:4px;font-size:14px}
+.tags button{text-decoration:none;font-weight:650}
+.tags button:hover{text-decoration:underline}
+#answer{padding:18px 0 14px}
+.paper{background:white;border:1px solid var(--line);border-radius:17px;padding:clamp(14px,3.7vw,24px)}
+.paper>*,.spaced>*{margin-top:13px}
+.paper>:first-child,.spaced>:first-child{margin-top:0}
+.calc{padding:12px 0;border-top:1px solid var(--line)}
+.calc:last-child{border-bottom:1px solid var(--line)}
+.calc>.row strong{font-size:clamp(20px,3.8vw,26px)}
+.calc a{font-weight:600}
+.big{font-size:clamp(22px,4vw,30px);letter-spacing:-.04em}
+mark{background:linear-gradient(transparent 58%,var(--mark) 58%);color:inherit}
+.flag{color:#724214;background:#fff4d2;padding:10px 12px;border-radius:8px}
+.soft{background:var(--soft);border-radius:10px;padding:12px}
+#notice:empty{display:none}
+#notice{margin:12px 0;white-space:pre-line}
+#drop{display:block;border:1px dashed var(--link);border-radius:10px;padding:14px;margin:14px 0}
+#drop.active{background:var(--soft)}
+#xml{width:100%;resize:vertical;font:14px/1.5 ui-monospace,monospace}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.deal{padding:10px 0;border-bottom:1px dotted var(--line)}
+.deal strong{font-size:17px}
+blockquote{margin:8px 0;padding:0 0 0 12px;border-left:3px solid var(--line);font-size:14px}
+pre{white-space:pre-wrap;word-break:break-all;font-size:13px;max-height:380px;overflow:auto}
+select{width:100%;text-overflow:ellipsis}
+code{font-size:14px;white-space:pre-wrap}
+#items{max-height:420px;overflow:auto}
+#watch{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+footer{margin-top:20px}
+[hidden]{display:none!important}
+@media(max-width:415px){.grid{grid-template-columns:1fr}.tags{gap:2px}.tags button{padding:4px}.paper{border-radius:13px}.row{gap:3px}main{padding-top:8px}button,input,select{padding:8px 10px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<a href="../index.html" data-home hidden>四个项目</a>
+<strong>Uncle Watch</strong>
+<button id="lang" class="flat" lang="en">English</button>
+</header>
+<form id="search">
+<div class="bar">
+<input id="ticker" type="search" autocomplete="off" spellcheck="false" aria-label="股票代码或公司名" placeholder="股票代码或公司名" maxlength="90" list="companies">
+<button id="go" class="primary" data-en="Check">查持股</button>
+</div>
+<datalist id="companies"></datalist>
+<div class="tags">
+<span class="meta" data-en="Examples">样本</span>
+<button type="button" data-t="RGTI">RGTI</button>
+<button type="button" data-t="QUBT">QUBT</button>
+<button type="button" data-t="IONQ">IONQ</button>
+<a href="#import" id="upload" data-en="Use my XML">用自己的申报表</a>
+</div>
+</form>
+<div id="notice" class="flag" role="status" aria-live="polite"></div>
+<div id="answer" aria-live="polite"></div>
+<div class="bar" id="watch">
+<a href="../index.html?watch=sec#watch" data-watch hidden>追踪新文件</a>
+<a id="timeline" hidden>时间线</a>
+<button id="export" class="flat" data-en="Export results">导出结果</button>
+</div>
+<div id="controls"></div>
+<details id="import">
+<summary data-en="Check my own Form 4">核对自己的 Form 4</summary>
+<p class="small" data-en="Use the original SEC XML. Files stay in this page. Select several reports together to compare them.">用 SEC 的原始 XML 文件。文件只在本页读取。多选几份可以一起比较。</p>
+<details><summary data-en="I have the SEC page. Which file do I need?">我只有 SEC 网页，下载哪个文件？</summary>
+<p data-en="In EDGAR, open the filing details. Under Document Format Files, save the .xml link without an xslF345X folder in the URL. It starts with ownershipDocument. Use the Filing Date at the top of the details page, which may be later than the trade.">在 EDGAR 点进这份申报的详情页。找到 Document Format Files，保存网址里不带 xslF345X 文件夹的 .xml 链接。原始文件的根标签是 ownershipDocument。日期填详情页上方的 Filing Date，可能比交易日晚。</p>
+<a href="https://www.sec.gov/Archives/edgar/data/1758009/000121390026026432/0001213900-26-026432-index.html" target="_blank" rel="noopener noreferrer" data-en="Example filing · March 11, 2026 ↗">申报页示例 · 2026-03-11 ↗</a>　<a href="https://www.sec.gov/Archives/edgar/data/1758009/000121390026026432/ownership.xml" target="_blank" rel="noopener noreferrer" data-en="Raw XML ↗">对应的 XML ↗</a>
+</details>
+<label id="drop"><span data-en="Choose files or drop them here">选择文件，或把文件拖到这里</span>
+<input type="file" id="files" multiple accept=".xml,text/xml,application/xml"></label>
+<label for="xml" data-en="Or paste the XML">也可以直接粘贴 XML</label>
+<textarea rows="4" id="xml" placeholder="&lt;ownershipDocument&gt;…" spellcheck="false"></textarea>
+<div class="bar"><button id="paste" class="primary" data-en="Read XML">读取 XML</button>
+<button id="example" data-en="Try two example files">试试两份样本</button></div>
+<div id="staging"></div>
+</details>
+<details id="notes">
+<summary data-en="Check a proxy statement against its footnotes">股东大会文件里的脚注算得对吗？</summary>
+<div id="proxies"></div>
+</details>
+<details id="batch">
+<summary data-en="See all five companies">五家公司的核对结果</summary>
+<div id="audit"></div>
+</details>
+<details id="how">
+<summary data-en="Check another ticker or fetch new filings">怎么查其他公司和新申报？</summary>
+<div id="help"></div>
+</details>
+<footer class="small" data-en="Uncle Watch · Form 4 / 4/A · Direct holdings in Table I">Uncle Watch · Form 4 / 4/A · 第一张表里的直接持股</footer>
+</main>
+<script type="application/json" id="pack">/* PACK */</script>
+<script>
+'use strict';
+/* JS */
+</script>
+</body>
+</html>

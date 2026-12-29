@@ -1,0 +1,438 @@
+{
+  "security": "Common Stock",
+  "basis": "D",
+  "sample": [
+    {
+      "ticker": "RGTI",
+      "coverage": {
+        "from": "2021-03-05",
+        "through": "2026-08-20",
+        "loaded": 155,
+        "eligible": 155,
+        "missing": 0,
+        "omitted": 0,
+        "excluded": 23,
+        "comparisons": 109
+      },
+      "filings": {
+        "0001123292-26-000023": {
+          "issuerCik": "1838359",
+          "ownerCik": "1910686",
+          "name": "Fitzgerald Alissa",
+          "form": "4",
+          "filingDate": "2026-01-05",
+          "periodOfReport": "2026-01-02",
+          "url": "https://www.sec.gov/Archives/edgar/data/1838359/000112329226000023/form4.xml",
+          "transactions": [
+            {
+              "date": "2026-01-02",
+              "code": "S",
+              "change": -59316,
+              "after": 34675
+            }
+          ]
+        },
+        "0001123292-26-000855": {
+          "issuerCik": "1838359",
+          "ownerCik": "1910686",
+          "name": "Fitzgerald Alissa",
+          "form": "4",
+          "filingDate": "2026-06-10",
+          "periodOfReport": "2026-06-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/1838359/000112329226000855/form4.xml",
+          "transactions": [
+            {
+              "date": "2026-06-09",
+              "code": "A",
+              "change": 9208,
+              "after": 43882
+            }
+          ]
+        }
+      },
+      "pairs": [
+        [
+          "0001123292-26-000023",
+          "0001123292-26-000855",
+          -1
+        ]
+      ]
+    },
+    {
+      "ticker": "QUBT",
+      "coverage": {
+        "from": "2020-08-06",
+        "through": "2026-08-24",
+        "loaded": 73,
+        "eligible": 73,
+        "missing": 0,
+        "omitted": 0,
+        "excluded": 35,
+        "comparisons": 17
+      },
+      "filings": {
+        "0001213900-26-003567": {
+          "issuerCik": "1758009",
+          "ownerCik": "2070151",
+          "name": "Begliarbekov Milan",
+          "form": "4",
+          "filingDate": "2026-01-12",
+          "periodOfReport": "2025-12-31",
+          "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026003567/ownership.xml",
+          "transactions": [
+            {
+              "date": "2025-12-31",
+              "code": "A",
+              "change": 13550,
+              "after": 27100
+            },
+            {
+              "date": "2026-01-07",
+              "code": "S",
+              "change": -2860,
+              "after": 24240
+            }
+          ]
+        },
+        "0001213900-26-063726": {
+          "issuerCik": "1758009",
+          "ownerCik": "2070151",
+          "name": "Begliarbekov Milan",
+          "form": "4",
+          "filingDate": "2026-06-01",
+          "periodOfReport": "2026-05-28",
+          "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026063726/ownership.xml",
+          "transactions": [
+            {
+              "date": "2026-05-28",
+              "code": "A",
+              "change": 24774,
+              "after": 50314
+            }
+          ]
+        },
+        "0001213900-25-053571": {
+          "issuerCik": "1758009",
+          "ownerCik": "1981030",
+          "name": "Boehmler Christopher",
+          "form": "4",
+          "filingDate": "2025-06-11",
+          "periodOfReport": "2025-06-09",
+          "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025053571/ownership.xml",
+          "transactions": [
+            {
+              "date": "2025-06-09",
+              "code": "S",
+              "change": -92271,
+              "after": 227739,
+              "balanceNoteIds": [
+                "F1"
+              ]
+            },
+            {
+              "date": "2025-06-10",
+              "code": "S",
+              "change": -96679,
+              "after": 131060,
+              "balanceNoteIds": [
+                "F1"
+              ]
+            },
+            {
+              "date": "2025-06-11",
+              "code": "S",
+              "change": -83495,
+              "after": 47565,
+              "balanceNoteIds": [
+                "F1"
+              ]
+            }
+          ]
+        },
+        "0001213900-25-054931": {
+          "issuerCik": "1758009",
+          "ownerCik": "1981030",
+          "name": "Boehmler Christopher",
+          "form": "4",
+          "filingDate": "2025-06-16",
+          "periodOfReport": "2025-06-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390025054931/ownership.xml",
+          "transactions": [
+            {
+              "date": "2025-06-12",
+              "code": "S",
+              "change": -46440,
+              "after": 0,
+              "balanceNoteIds": [
+                "F2"
+              ]
+            },
+            {
+              "date": "2025-06-13",
+              "code": "M",
+              "change": 77114,
+              "after": 77114,
+              "balanceNoteIds": [
+                "F2"
+              ]
+            },
+            {
+              "date": "2025-06-13",
+              "code": "M",
+              "change": 7495,
+              "after": 84609,
+              "balanceNoteIds": [
+                "F2"
+              ]
+            },
+            {
+              "date": "2025-06-13",
+              "code": "M",
+              "change": 185719,
+              "after": 270328,
+              "balanceNoteIds": [
+                "F2"
+              ]
+            },
+            {
+              "date": "2025-06-13",
+              "code": "M",
+              "change": 58510,
+              "after": 328838,
+              "balanceNoteIds": [
+                "F2"
+              ]
+            },
+            {
+              "date": "2025-06-13",
+              "code": "M",
+              "change": 22314,
+              "after": 351152,
+              "balanceNoteIds": [
+                "F2"
+              ]
+            }
+          ]
+        }
+      },
+      "pairs": [
+        [
+          "0001213900-26-003567",
+          "0001213900-26-063726",
+          1300
+        ],
+        [
+          "0001213900-25-053571",
+          "0001213900-25-054931",
+          -1125
+        ]
+      ]
+    },
+    {
+      "ticker": "IONQ",
+      "coverage": {
+        "from": "2021-12-07",
+        "through": "2026-08-26",
+        "loaded": 199,
+        "eligible": 208,
+        "missing": 1,
+        "omitted": 8,
+        "excluded": 51,
+        "comparisons": 116
+      },
+      "filings": {
+        "0001193125-25-205323": {
+          "issuerCik": "1824920",
+          "ownerCik": "2013580",
+          "name": "Cardillo Robert T.",
+          "form": "4",
+          "filingDate": "2025-09-16",
+          "periodOfReport": "2025-09-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312525205323/ownership.xml",
+          "transactions": [
+            {
+              "date": "2025-09-12",
+              "code": "M",
+              "change": 8773,
+              "after": 46209
+            },
+            {
+              "date": "2025-09-12",
+              "code": "S",
+              "change": -8773,
+              "after": 37436
+            }
+          ]
+        },
+        "0001193125-26-083755": {
+          "issuerCik": "1824920",
+          "ownerCik": "2013580",
+          "name": "Cardillo Robert T.",
+          "form": "4",
+          "filingDate": "2026-02-27",
+          "periodOfReport": "2026-02-26",
+          "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526083755/ownership.xml",
+          "transactions": [
+            {
+              "date": "2026-02-26",
+              "code": "M",
+              "change": 2500,
+              "after": 117456
+            },
+            {
+              "date": "2026-02-26",
+              "code": "S",
+              "change": -5165,
+              "after": 112291
+            },
+            {
+              "date": "2026-02-27",
+              "code": "F",
+              "change": -3071,
+              "after": 109220
+            }
+          ]
+        },
+        "0000950142-25-002528": {
+          "issuerCik": "1824920",
+          "ownerCik": "2013580",
+          "name": "Cardillo Robert T.",
+          "form": "4",
+          "filingDate": "2025-09-25",
+          "periodOfReport": "2025-09-10",
+          "url": "https://www.sec.gov/Archives/edgar/data/1824920/000095014225002528/es250683870_4-cardillo.xml",
+          "transactions": [
+            {
+              "date": "2025-09-10",
+              "code": "A",
+              "change": 45600,
+              "after": 83036
+            },
+            {
+              "date": "2025-09-10",
+              "code": "A",
+              "change": 31920,
+              "after": 114956
+            }
+          ]
+        },
+        "0001209191-22-061250": {
+          "issuerCik": "1824920",
+          "ownerCik": "1885206",
+          "name": "Monroe Christopher",
+          "form": "4",
+          "filingDate": "2022-12-14",
+          "periodOfReport": "2022-12-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1824920/000120919122061250/doc4.xml",
+          "transactions": [
+            {
+              "date": "2022-12-12",
+              "code": "S",
+              "change": -1608,
+              "after": 6617040
+            }
+          ]
+        },
+        "0001209191-23-032648": {
+          "issuerCik": "1824920",
+          "ownerCik": "1885206",
+          "name": "Monroe Christopher",
+          "form": "4",
+          "filingDate": "2023-05-26",
+          "periodOfReport": "2023-05-24",
+          "url": "https://www.sec.gov/Archives/edgar/data/1824920/000120919123032648/doc4.xml",
+          "transactions": [
+            {
+              "date": "2023-05-24",
+              "code": "A",
+              "change": 8667,
+              "after": 4058934
+            }
+          ]
+        },
+        "0001209191-23-003292": {
+          "issuerCik": "1824920",
+          "ownerCik": "1885206",
+          "name": "Monroe Christopher",
+          "form": "4/A",
+          "filingDate": "2023-01-13",
+          "periodOfReport": "2022-09-12",
+          "originalDate": "2022-09-14",
+          "url": "https://www.sec.gov/Archives/edgar/data/1824920/000120919123003292/doc4a.xml",
+          "transactions": [
+            {
+              "date": "2022-09-12",
+              "code": "S",
+              "change": -1548,
+              "after": 4050267,
+              "balanceNoteIds": [
+                "F2"
+              ]
+            }
+          ]
+        },
+        "0001209191-22-049937": {
+          "issuerCik": "1824920",
+          "ownerCik": "1885206",
+          "name": "Monroe Christopher",
+          "form": "4",
+          "filingDate": "2022-09-14",
+          "periodOfReport": "2022-09-12",
+          "url": "https://www.sec.gov/Archives/edgar/data/1824920/000120919122049937/doc4.xml",
+          "transactions": [
+            {
+              "date": "2022-09-12",
+              "code": "S",
+              "change": -1548,
+              "after": 6618648
+            }
+          ]
+        },
+        "0001209191-22-046944": {
+          "issuerCik": "1824920",
+          "ownerCik": "1885206",
+          "name": "Monroe Christopher",
+          "form": "4",
+          "filingDate": "2022-08-19",
+          "periodOfReport": "2022-08-18",
+          "url": "https://www.sec.gov/Archives/edgar/data/1824920/000120919122046944/doc4.xml",
+          "transactions": [
+            {
+              "date": "2022-08-18",
+              "code": "A",
+              "change": 86058,
+              "after": 6620196
+            }
+          ]
+        }
+      },
+      "pairs": [
+        [
+          "0001193125-25-205323",
+          "0001193125-26-083755",
+          77520
+        ],
+        [
+          "0000950142-25-002528",
+          "0001193125-25-205323",
+          -77520
+        ],
+        [
+          "0001209191-22-061250",
+          "0001209191-23-032648",
+          -2566773
+        ],
+        [
+          "0001209191-23-003292",
+          "0001209191-22-061250",
+          2568381
+        ],
+        [
+          "0001209191-22-046944",
+          "0001209191-23-003292",
+          -2568381
+        ]
+      ]
+    }
+  ]
+}

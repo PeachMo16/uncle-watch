@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Do the shares add up? · Uncle Watch</title>
+<style>
+
+[data-mouse]{display:block;aspect-ratio:20/17;overflow:visible;pointer-events:none}
+.mouse-body{transform-origin:10px 17px;animation:mouseSniff 4.8s steps(3,end) infinite}
+.mouse-tail{transform-origin:16px 14px;animation:mouseTail 3.6s steps(4,end) infinite}
+.mouse-eye{transform-origin:6px 11px;animation:mouseBlink 4.7s steps(1,end) infinite}
+.mouse-spark{opacity:0}
+[data-mouse=jump] .mouse-body{animation:mouseHop .64s cubic-bezier(.35,0,.45,1)}
+[data-mouse=jump] .mouse-spark{animation:mouseSpark .8s steps(5,end)}
+[data-mouse=run] .mouse-body{animation:mouseRun .6s steps(6,end)}
+[data-mouse=inspect] .mouse-body{animation:mouseRead .85s steps(6,end)}
+[data-mouse=sleep] .mouse-eye{animation:none;transform:scaleY(.42)}
+[data-mouse=sleep] .mouse-body{animation:mouseNap 2.8s steps(3,end) infinite}
+[data-mouse=sleep] .mouse-tail{animation:none}
+@keyframes mouseBlink{0%,91%,97%,100%{transform:none}92%,96%{transform:scaleY(.35)}94%{transform:none}}
+@keyframes mouseTail{0%,64%,82%,100%{transform:none}70%{transform:rotate(17deg)}76%{transform:rotate(-10deg)}}
+@keyframes mouseSniff{0%,42%,68%,100%{transform:none}49%,60%{transform:translateY(-.4px) rotate(3deg)}55%{transform:translateY(-.7px) rotate(1deg)}}
+@keyframes mouseRun{0%,100%{transform:none}18%{transform:translate(-1px,-1px)}36%{transform:translate(-2px,0)}55%{transform:translate(-2px,-1px)}75%{transform:translate(-1px,0)}}
+@keyframes mouseRead{0%,100%{transform:none}35%,72%{transform:translateX(-1.5px) rotate(-6deg)}}
+@keyframes mouseHop{0%,100%{transform:none}11%,80%{transform:scale(1.03,.93)}42%{transform:translateY(-3.5px) rotate(4deg)}}
+@keyframes mouseSpark{0%,15%,100%{opacity:0}20%,65%{opacity:1;transform:translateY(-2px)}}
+@keyframes mouseNap{50%{transform:scaleY(.95)}}
+@media(prefers-reduced-motion:reduce){[data-mouse] *, .desk-note, .desk-lens{animation:none!important;transition:none!important}}
+
+.desk{position:relative;flex:none;width:clamp(158px,26vw,220px);aspect-ratio:2/1;pointer-events:none;z-index:1}
+.desk [data-mouse]{position:absolute;width:46%;right:0;bottom:3%}
+.desk-note{position:absolute;left:4%;bottom:3%;width:45%}
+.desk:has([data-mouse=inspect]) .desk-lens{animation:deskRead .82s steps(8,end)}
+@keyframes deskRead{35%,75%{transform:translate(-3px,2px)}}
+@media(max-width:600px){.desk{width:clamp(100px,31vw,162px)}}
+
+*{box-sizing:border-box}
+:root{color-scheme:dark;--muted:#b7cbe7;--ice:#8fdcff;--gold:#ffe295;--line:#3b567b}
+body{margin:0;min-height:100vh;color:#edf5ff;background:radial-gradient(ellipse 77% 52% at 75% 0,#213d62,transparent),linear-gradient(#132745,#0d1c34 44%,#0b1426);font:15px/1.55 system-ui,"PingFang SC",sans-serif}
+main{max-width:780px;margin:auto;padding:clamp(14px,4vw,36px) 15px}
+header,.line,.headline,nav,#tabs,.switch{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{position:relative;isolation:isolate;overflow:hidden;border:1px solid #405d85;border-radius:14px;background:linear-gradient(170deg,#101e3b,#233e6a 65%,#8c779f 118%);height:120px;padding:0 24px}
+header b{display:block;line-height:1.15;font-size:clamp(21px,4.5vw,31px);letter-spacing:.03em;text-shadow:0 2px #1d2d61}
+.sky{height:100%;position:absolute;right:0;bottom:0;z-index:-2}
+header:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(95deg,#101f3bed,#101f3bbb 37%,transparent 72%)}
+header .desk{position:absolute;bottom:9px;right:6%;width:clamp(140px,25vw,194px)}
+header:after{content:"";position:absolute;bottom:0;left:0;right:0;height:9px;border-top:3px solid #7696b5;background:#0b172c;z-index:-1}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+small,.label,.eq,.dates,.foot,footer{color:var(--muted);font-size:13px}
+.label{font-size:12px;display:block}
+nav{margin:22px 0 14px;flex-wrap:wrap}
+button,.val,.delta,#seq,.dates,td,header small{font-family:ui-monospace,Menlo,monospace}
+button{background:#233e60;border:1px solid #435e82;border-radius:8px;min-height:42px;padding:7px 12px;color:inherit;font-weight:700;cursor:pointer;box-shadow:0 3px #101c43}
+button[aria-pressed=true]{background:var(--gold);color:#17285c;border-color:var(--gold)}
+button small{color:inherit;opacity:.8}
+button:hover,summary:hover{border-color:var(--ice);text-decoration:underline}
+.switch button{font-size:18px;min-width:42px}
+#seq{color:var(--muted);font-size:13px;min-width:64px;text-align:center}
+#scene{background:linear-gradient(155deg,#1e3859,#14253f 60%,#14253f);border:1px solid #405d85;border-radius:14px;padding:clamp(13px,3.5vw,26px);box-shadow:0 6px #081226}
+.headline{flex-wrap:wrap;margin:0 0 18px}
+h1,.delta,.val{font-size:clamp(23px,4.3vw,29px);margin:3px 0 0;line-height:1.2}
+.delta,.hint strong,.foot strong{color:var(--gold)}.delta,.val{font-weight:800}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-items:start}
+article{background:#0e1c33;border:1px solid var(--line);border-top:3px solid var(--ice);padding:16px;border-radius:8px;overflow-wrap:anywhere}
+article+article{border-top-color:var(--gold)}.val{margin-top:14px}.eq{margin:4px 0 10px}
+.dates span{display:block;white-space:nowrap}.dates{line-height:2.25;border-top:1px dashed var(--line);padding-top:6px}
+a,.jump{color:var(--ice);text-underline-offset:4px}
+details{margin-top:6px;color:var(--muted);font-size:13px}summary{padding:4px 0;cursor:pointer}p{margin:.5em 0}
+table{font-size:11px;width:100%;text-align:right;border-collapse:collapse}td,th{padding:4px 0}td:first-child,th:first-child{text-align:left}
+.hint{padding:14px 0 0;font-size:14px}.jump{display:block;margin-top:9px}
+.foot{margin-top:16px;border-top:1px dashed var(--line);padding-top:12px;line-height:1.8}
+footer{padding:18px 3px}header small{color:var(--gold);letter-spacing:1px}
+@media(max-width:600px){
+header{height:97px;padding:0 13px}header small{font-size:11px}
+header .desk{width:clamp(98px,32vw,145px);right:3%}
+.pair{grid-template-columns:minmax(0,1fr);gap:10px}article{padding:12px 14px}.val{margin-top:6px}
+nav{margin:13px 0 10px}#tabs button{padding:6px}#tabs{width:100%}#tabs button{flex:1}.switch{width:100%;margin-top:2px}.headline{margin-bottom:12px}
+h1,.delta{font-size:22px}.dates{display:flex;flex-wrap:wrap;gap:0 4px;font-size:12px}.dates span{margin-right:5px}
+.eq{margin-bottom:6px}details{margin-top:2px}}
+@media(max-width:370px){header .desk{width:95px;right:2%}header b{font-size:19px}.dates span{font-size:11px}header{height:87px}}
+#lang{font-size:14px;margin-right:9px}
+.line strong{line-height:1.25}.line small{white-space:nowrap}
+summary{padding:7px 0}
+@media(max-width:600px){header div{max-width:64%}.dates{display:block}.dates span{display:inline-block}}
+@media(max-width:370px){header div{max-width:64%}.line strong{font-size:14px}}
+</style></head><body>
+<main>
+<header>
+<svg class="sky" viewBox="0 0 460 120" aria-hidden="true">
+<defs>
+  <radialGradient id="light"><stop stop-color="#fff2bd" stop-opacity=".45"/><stop offset="1" stop-color="#ffc587" stop-opacity="0"/></radialGradient>
+</defs>
+<circle cx="424" cy="29" r="39" fill="url(#light)"/><circle cx="424" cy="29" r="10" fill="#fff0bd"/>
+<path fill="#273f66" d="M0 120V79h48V65h28v17h47V57h20v9h21v19h44V74h29V41h16v36h31V62h35v13h47V55h17v35h37V72h30V58h10v62Z"/>
+<path fill="#162946" d="M0 120V87h69V71h35v19h27V77h55v11h27V61h20v35h45V81h53v13h80V85h14V60h26v22h9v38Z"/>
+<path fill="#ffd899" d="M219 67h4v4h-4zm6 9h4v4h-4zm-6 7h4v4h-4zm212-17h4v4h-4zm9 0h4v4h-4zm-9 9h4v4h-4zm9 6h4v4h-4zm0 8h4v4h-4zm-24 2h4v4h-4z"/>
+<path d="M365 11h2v6h-2ZM363 13h6v2h-6ZM211 25h3v3h-3ZM294 34h2v2h-2ZM312 12h2v2h-2ZM173 10h2v2h-2Z" fill="#ffefb4"/>
+</svg>
+<div class="desk" aria-hidden="true">
+  <svg class="desk-note" viewBox="0 0 40 38" shape-rendering="crispEdges">
+    <path fill="#101a34" d="M2 2h23l4 4v31H2z"/>
+    <path fill="#c29462" d="M1 0h22l5 5v30H1z"/>
+    <path fill="#fff2c9" d="M2 1h20v6h5v26H2z"/>
+    <path fill="#67819b" d="M5 6h14v2H5zm0 5h18v2H5zm0 5h18v2H5zm0 6h7v2H5z"/>
+    <path fill="#dd7669" d="M5 27h11v2H5z"/>
+    <g class="desk-lens">
+      <path stroke="#562f42" stroke-width="5" d="M31 27l7 8"/>
+      <path stroke="#e09e61" stroke-width="3" d="M31 27l7 8"/>
+      <circle cx="25" cy="20" r="11" stroke="#403757" stroke-width="1.5" fill="#ffcd7d"/>
+      <circle cx="25" cy="20" r="8.5" fill="#c4f3f4"/>
+      <text id="clue" x="25" y="23" text-anchor="middle" font-family="monospace" font-size="8" font-weight="bold" fill="#293756"></text>
+    </g>
+  </svg>
+  <svg data-mouse="idle" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 17" aria-hidden="true" shape-rendering="crispEdges">
+  <defs>
+    <path id="tail-and-paws" fill="#be7781" d="M16 14h2v-3h1V9h-2V8h3v6h-2v1h-3zm-9 1h2v2H6v-1h1zm5 0h2v1h1v1h-3z"/>
+    <clipPath id="paws"><rect y="15" width="20" height="2"/></clipPath>
+    <clipPath id="tail"><rect width="20" height="15"/></clipPath>
+  </defs>
+  <path class="mouse-shadow" d="M2 17h16v1H2z" fill="#071630" opacity=".55"/>
+  <g class="mouse-body">
+    <g class="mouse-tail"><use xlink:href="#tail-and-paws" clip-path="url(#tail)"/></g>
+    <use xlink:href="#tail-and-paws" clip-path="url(#paws)"/>
+    <path fill="#9597b7" d="M4 7H3V4h1V3h3v1h1v2h1V3h1V2h4v1h1v4h-1v1h2v2h1v4h-2v1H4v-1H2v-1H1v-2h1v-1h1V8h1z"/>
+    <path fill="#ffc4c1" d="M11 4h2v3h-3V5h1zM0 11h2v2H0zM4 4h2v2H4z"/>
+    <path class="mouse-eye" fill="#191f38" d="M5 9h2v2H5z"/>
+    <path fill="#d7d8eb" d="M3 12h5v1h6v1H4v-1H3z"/>
+  </g>
+  <path class="mouse-spark" fill="#ffdc8a" d="M1 1h1v2h2v1H2v2H1V4h-2V3h2zM16-1h1v1h1v1h-1v1h-1V1h-1V0h1z"/>
+</svg>
+</div>
+<div><small>UNCLE WATCH / TRACE</small><br><b id="title">Do the shares add up?</b></div></header>
+<nav aria-label="Compare filings"><div id="tabs"></div><div class="switch"><button id="lang" lang="zh">中文</button><button id="prev" aria-label="Previous pair">←</button><span id="seq"></span><button id="next" aria-label="Next pair">→</button></div></nav>
+<section id="scene" aria-live="polite"></section>
+<footer id="limits"></footer>
+<noscript>Enable JavaScript to compare the filings. 请启用 JavaScript 查看对账。</noscript>
+</main>
+<script type="application/json" id="evidence">[{"ticker":"RGTI","coverage":{"from":"2021-03-05","through":"2026-08-20","loaded":155,"missing":0,"omitted":0,"eligible":155,"comparisons":109,"excluded":23},"cases":[{"name":"Fitzgerald Alissa","owner":"1910686","previous":{"accession":"0001123292-26-000023","filingDate":"2026-01-05","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1838359/000112329226000023/form4.xml","title":"Common Stock","opening":93991,"closing":34675,"rows":[{"row":1,"date":"2026-01-02","code":"S","change":-59316,"after":34675,"balanceNotes":[]}]},"next":{"accession":"0001123292-26-000855","filingDate":"2026-06-10","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1838359/000112329226000855/form4.xml","title":"Common Stock","opening":34674,"closing":43882,"rows":[{"row":1,"date":"2026-06-09","code":"A","change":9208,"after":43882,"balanceNotes":[]}]},"delta":-1}]},{"ticker":"QUBT","coverage":{"from":"2020-08-06","through":"2026-08-24","loaded":73,"missing":0,"omitted":0,"eligible":73,"comparisons":17,"excluded":35},"cases":[{"name":"Begliarbekov Milan","owner":"2070151","previous":{"accession":"0001213900-26-003567","filingDate":"2026-01-12","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026003567/ownership.xml","title":"Common Stock","opening":13550,"closing":24240,"rows":[{"row":1,"date":"2025-12-31","code":"A","change":13550,"after":27100,"balanceNotes":[]},{"row":2,"date":"2026-01-07","code":"S","change":-2860,"after":24240,"balanceNotes":[]}]},"next":{"accession":"0001213900-26-063726","filingDate":"2026-06-01","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390026063726/ownership.xml","title":"Common Stock","opening":25540,"closing":50314,"rows":[{"row":1,"date":"2026-05-28","code":"A","change":24774,"after":50314,"balanceNotes":[]}]},"delta":1300},{"name":"Boehmler Christopher","owner":"1981030","previous":{"accession":"0001213900-25-053571","filingDate":"2025-06-11","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025053571/ownership.xml","title":"Common Stock","opening":320010,"closing":47565,"rows":[{"row":1,"date":"2025-06-09","code":"S","change":-92271,"after":227739,"balanceNotes":[{"id":"F1","text":null}]},{"row":2,"date":"2025-06-10","code":"S","change":-96679,"after":131060,"balanceNotes":[{"id":"F1","text":null}]},{"row":3,"date":"2025-06-11","code":"S","change":-83495,"after":47565,"balanceNotes":[{"id":"F1","text":null}]}]},"next":{"accession":"0001213900-25-054931","filingDate":"2025-06-16","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1758009/000121390025054931/ownership.xml","title":"Common Stock","opening":46440,"closing":351152,"rows":[{"row":1,"date":"2025-06-12","code":"S","change":-46440,"after":0,"balanceNotes":[{"id":"F2","text":null}]},{"row":2,"date":"2025-06-13","code":"M","change":77114,"after":77114,"balanceNotes":[{"id":"F2","text":null}]},{"row":3,"date":"2025-06-13","code":"M","change":7495,"after":84609,"balanceNotes":[{"id":"F2","text":null}]},{"row":4,"date":"2025-06-13","code":"M","change":185719,"after":270328,"balanceNotes":[{"id":"F2","text":null}]},{"row":5,"date":"2025-06-13","code":"M","change":58510,"after":328838,"balanceNotes":[{"id":"F2","text":null}]},{"row":6,"date":"2025-06-13","code":"M","change":22314,"after":351152,"balanceNotes":[{"id":"F2","text":null}]}]},"delta":-1125}]},{"ticker":"IONQ","coverage":{"from":"2021-12-07","through":"2026-08-26","loaded":199,"missing":1,"omitted":8,"eligible":208,"comparisons":116,"excluded":51},"cases":[{"name":"Cardillo Robert T.","owner":"2013580","previous":{"accession":"0001193125-25-205323","filingDate":"2025-09-16","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000119312525205323/ownership.xml","title":"Common Stock","opening":37436,"closing":37436,"rows":[{"row":1,"date":"2025-09-12","code":"M","change":8773,"after":46209,"balanceNotes":[]},{"row":2,"date":"2025-09-12","code":"S","change":-8773,"after":37436,"balanceNotes":[]}]},"next":{"accession":"0001193125-26-083755","filingDate":"2026-02-27","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000119312526083755/ownership.xml","title":"Common Stock","opening":114956,"closing":109220,"rows":[{"row":1,"date":"2026-02-26","code":"M","change":2500,"after":117456,"balanceNotes":[]},{"row":2,"date":"2026-02-26","code":"S","change":-5165,"after":112291,"balanceNotes":[]},{"row":3,"date":"2026-02-27","code":"F","change":-3071,"after":109220,"balanceNotes":[]}]},"delta":77520},{"name":"Cardillo Robert T.","owner":"2013580","previous":{"accession":"0000950142-25-002528","filingDate":"2025-09-25","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000095014225002528/es250683870_4-cardillo.xml","title":"Common Stock","opening":37436,"closing":114956,"rows":[{"row":1,"date":"2025-09-10","code":"A","change":45600,"after":83036,"balanceNotes":[]},{"row":2,"date":"2025-09-10","code":"A","change":31920,"after":114956,"balanceNotes":[]}]},"next":{"accession":"0001193125-25-205323","filingDate":"2025-09-16","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000119312525205323/ownership.xml","title":"Common Stock","opening":37436,"closing":37436,"rows":[{"row":1,"date":"2025-09-12","code":"M","change":8773,"after":46209,"balanceNotes":[]},{"row":2,"date":"2025-09-12","code":"S","change":-8773,"after":37436,"balanceNotes":[]}]},"delta":-77520},{"name":"Monroe Christopher","owner":"1885206","previous":{"accession":"0001209191-22-061250","filingDate":"2022-12-14","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000120919122061250/doc4.xml","title":"Common Stock","opening":6618648,"closing":6617040,"rows":[{"row":1,"date":"2022-12-12","code":"S","change":-1608,"after":6617040,"balanceNotes":[]}]},"next":{"accession":"0001209191-23-032648","filingDate":"2023-05-26","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000120919123032648/doc4.xml","title":"Common Stock","opening":4050267,"closing":4058934,"rows":[{"row":1,"date":"2023-05-24","code":"A","change":8667,"after":4058934,"balanceNotes":[]}]},"delta":-2566773},{"name":"Monroe Christopher","owner":"1885206","previous":{"originals":[{"accession":"0001209191-22-049937","filingDate":"2022-09-14","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000120919122049937/doc4.xml"}],"accession":"0001209191-23-003292","filingDate":"2023-01-13","form":"4/A","url":"https://www.sec.gov/Archives/edgar/data/1824920/000120919123003292/doc4a.xml","title":"Common Stock","opening":4051815,"closing":4050267,"rows":[{"row":1,"date":"2022-09-12","code":"S","change":-1548,"after":4050267,"balanceNotes":[{"id":"F2","text":null}]}]},"next":{"accession":"0001209191-22-061250","filingDate":"2022-12-14","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000120919122061250/doc4.xml","title":"Common Stock","opening":6618648,"closing":6617040,"rows":[{"row":1,"date":"2022-12-12","code":"S","change":-1608,"after":6617040,"balanceNotes":[]}]},"delta":2568381},{"name":"Monroe Christopher","owner":"1885206","previous":{"accession":"0001209191-22-046944","filingDate":"2022-08-19","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000120919122046944/doc4.xml","title":"Common Stock","opening":6534138,"closing":6620196,"rows":[{"row":1,"date":"2022-08-18","code":"A","change":86058,"after":6620196,"balanceNotes":[]}]},"next":{"originals":[{"accession":"0001209191-22-049937","filingDate":"2022-09-14","form":"4","url":"https://www.sec.gov/Archives/edgar/data/1824920/000120919122049937/doc4.xml"}],"accession":"0001209191-23-003292","filingDate":"2023-01-13","form":"4/A","url":"https://www.sec.gov/Archives/edgar/data/1824920/000120919123003292/doc4a.xml","title":"Common Stock","opening":4051815,"closing":4050267,"rows":[{"row":1,"date":"2022-09-12","code":"S","change":-1548,"after":4050267,"balanceNotes":[{"id":"F2","text":null}]}]},"delta":-2568381}]}]</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cache=JSON.parse($('evidence').textContent);
+const all=cache.flatMap(d=>d.cases.map((p,i)=>({d,p,i})));
+const actor=document.querySelector('[data-mouse]');
+let zh=false, pos=0, timer;
+const t=(en,cn)=>zh?cn:en;
+const fmt=n=>n.toLocaleString('en-US');
+const signed=n=>(n>0?'+':'−')+fmt(Math.abs(n));
+const shares=n=>t(Math.abs(n)===1?'share':'shares','股');
+const link=(url,text)=>'<a rel="noopener noreferrer" href="'+url+'" target="_blank">'+text+' ↗</a>';
+const filing=f=>link(f.url.slice(0,f.url.lastIndexOf('/')+1)+f.accession+'-index.html',f.filingDate);
+
+function action(state,rest='idle'){
+  clearTimeout(timer);
+  actor.dataset.mouse=state;
+  if(state!==rest)timer=setTimeout(()=>{actor.dataset.mouse=rest},state==='jump'||state==='inspect'?900:620);
+}
+// Paraphrases specific to the referenced balance field. No price or identity notes.
+function balanceNote(f,id){
+  const summaries={
+    '0001213900-25-053571/F1':t('Excludes 727,876 shares underlying vested options.','不含已归属期权对应的 727,876 股。'),
+    '0001213900-25-054931/F2':t('Excludes 164,814 shares underlying vested options.','不含已归属期权对应的 164,814 股。'),
+    '0001209191-23-003292/F2':t('The amendment reports a transfer of 2,568,381 shares omitted from the original.','修订表补列了原表遗漏的 2,568,381 股转让。')
+  };
+  const note=summaries[f.accession+'/'+id]||'';
+  return `<details><summary>${t('Balance note','余额脚注')} ${id}</summary><p>${note} ${link(f.url,t('Source','原文'))}</p></details>`;
+}
+function card(f,later){
+  const r=later?f.rows[0]:f.rows.at(-1);
+  const amount=later?f.opening:f.closing;
+  const heading=later?t('Implied opening','后表 · 倒推期初'):t('Closing balance','前表 · 期末余额');
+  const math=later?fmt(r.after)+' − ('+signed(r.change)+')':t('After row '+r.row,'第 '+r.row+' 行交易后');
+  return `<article>
+    <div class="line"><strong>${heading}</strong><small>FORM ${f.form}</small></div>
+    <div class="val">${fmt(amount)} <small>${shares(amount)}</small></div>
+    <div class="eq">${math}</div>
+    <div class="dates"><span>${t('Transaction','交易')} ${link(f.url,r.date)}</span><span>${t('Filed','申报')} ${filing(f)}</span></div>
+    <details><summary>${t('Table I and source','表 I 明细与原文')} · ${f.rows.length} ${t(f.rows.length===1?'row':'rows','行')}</summary>
+    <p>${link(f.url,t('SEC original','SEC 原文'))} · ${t(f.title,'普通股')}</p>
+    ${(f.originals||[]).map(o=>'<p>'+t('Before amendment','修订前')+' '+filing(o)+'</p>').join('')}
+    <table><thead><tr><th>${t('Date','交易日')}</th><th>${t('Code','代码')}</th><th>${t('Change','变动')}</th><th>${t('Balance','余股')}</th></tr></thead>
+    <tbody>${f.rows.map(x=>'<tr><td>'+x.date+'</td><td>'+x.code+'</td><td>'+signed(x.change)+'</td><td>'+fmt(x.after)+'</td></tr>').join('')}</tbody></table>
+    </details>
+    ${r.balanceNotes.map(n=>balanceNote(f,n.id)).join('')}
+  </article>`;
+}
+function render(index,motion='run'){
+  pos=(index+all.length)%all.length;
+  const {d,p,i}=all[pos],c=d.coverage;
+  const reversed=p.next.filingDate<p.previous.filingDate;
+  const note=p.next.rows[0].balanceNotes[0]??p.previous.rows.at(-1).balanceNotes[0];
+  $('clue').textContent=note?.id??(Math.abs(p.delta)===1?signed(p.delta):p.delta>0?'+':'−');
+  action(reversed?'jump':note?'inspect':motion,pos===all.length-1?'sleep':'idle');
+  $('tabs').innerHTML=cache.map(o=>'<button aria-pressed="'+(o===d)+'" data-go="'+all.findIndex(x=>x.d===o)+'">'+o.ticker+' <small>'+o.cases.length+'</small></button>').join('');
+  $('seq').textContent=String(pos+1).padStart(2,'0')+' / '+String(all.length).padStart(2,'0');
+  const pair=d.cases.find(other=>other.delta===-p.delta&&p.owner===other.owner);
+  const flip=pair && pair.next.filingDate<pair.previous.filingDate;
+  const flag=reversed?t('<strong>Filing order reversed.</strong> The earlier trade was filed later.','<strong>申报顺序倒置。</strong>前表交易更早，申报更晚。'):
+    flip?t('The other pair was filed out of transaction order.','另一对表的申报顺序倒置。'):'';
+  const missing=[
+    c.missing?t(c.missing+' missing XML','缓存缺失 '+c.missing+' 份'):'',
+    c.omitted?t(c.omitted+' omitted by limit','超出上限 '+c.omitted+' 份'):''
+  ].filter(Boolean).join(' · ');
+  $('scene').innerHTML=`
+    <div class="headline">
+      <div><div class="label">${d.ticker}　·　${i+1} / ${d.cases.length}</div><h1>${p.name}</h1></div>
+      <div><div class="label">${t('Opening − prior balance','后表期初 − 前表期末')}</div><div class="delta">${signed(p.delta)} <small>${shares(p.delta)}</small></div></div>
+    </div>
+    <div class="pair">${card(p.previous,false)}${card(p.next,true)}</div>
+    ${flag||pair?`<div class="hint">${flag}
+    ${pair?'<button class="jump" data-go="'+all.findIndex(x=>x.p===pair)+'">'+t('Same owner','同一人')+'　'+signed(pair.delta)+' '+shares(pair.delta)+' →</button>':''}</div>`:''}
+    <div class="foot">${t('Cached filings · stale index','旧缓存 · 非实时')}　${c.from} – ${c.through}<br>
+      ${d.ticker}　${c.loaded}/${c.eligible} XML · ${t(c.excluded+' exclusions · '+c.comparisons+' pairs · '+d.cases.length+(d.cases.length===1?' gap':' gaps'),
+        '排除 '+c.excluded+' 条 · 比较 '+c.comparisons+' 对 · '+d.cases.length+' 对有差额')}
+      ${missing?'<br><strong>⚠ '+missing+'</strong>':''}
+    </div>`;
+}
+function language(chinese){
+  const open=Array.from(document.querySelectorAll('details'),d=>d.open);
+  zh=chinese;
+  document.documentElement.lang=t('en','zh-Hans');
+  $('title').textContent=t('Do the shares add up?','两张表，差几股？');
+  document.title=$('title').textContent+' · Uncle Watch';
+  $('lang').textContent=t('中文','EN');
+  $('lang').lang=t('zh','en');
+  document.querySelector('nav').setAttribute('aria-label',t('Compare filings','切换记录'));
+  $('prev').setAttribute('aria-label',t('Previous pair','上一对'));
+  $('next').setAttribute('aria-label',t('Next pair','下一对'));
+  $('limits').innerHTML=t('Directly held common shares for the same owner and issuer, in transaction order. Gaps can reflect missing filings, transfers, splits or changes in reporting scope. The numbers alone cannot explain why.<br>Transaction ↗ SEC filing　Filed ↗ index　Sources open online.',
+    '仅比较同一人、同一公司的直接持有普通股，按交易日排序。缺表、转让、拆股或口径变化都可能影响余额，差额本身无法说明原因。<br>交易日 ↗ 原文　申报日 ↗ 索引　外链需联网');
+  render(pos,'idle');
+  document.querySelectorAll('details').forEach((d,i)=>{d.open=!!open[i]});
+}
+$('scene').addEventListener('click',e=>{
+  const detail=e.target.closest('summary');
+  if(detail && !detail.parentNode.open)action('inspect');
+});
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-go]');
+  if(!b)return;
+  const viaTab=b.parentNode.id==='tabs';
+  render(Number(b.dataset.go),viaTab?'run':'jump');
+  (viaTab?$('tabs').querySelector('[aria-pressed=true]'):$('next')).focus({preventScroll:true});
+});
+$('lang').onclick=()=>language(!zh);
+$('prev').onclick=()=>render(pos-1);
+$('next').onclick=()=>render(pos+1);
+document.addEventListener('keydown',e=>{
+  if(e.metaKey||e.ctrlKey||e.altKey)return;
+  if(e.key==='ArrowLeft')render(pos-1);
+  if(e.key==='ArrowRight')render(pos+1);
+});
+language(false);
+</script>
+</body></html>

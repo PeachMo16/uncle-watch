@@ -106,7 +106,8 @@ test('case evidence travels with the executable and needs no network or local da
   assert.equal(evidence.summary.matchedSaleDays, 15);
   assert.equal(evidence.sells.length, 20);
   assert.equal(evidence.events.length, 22);
-  assert.match(run('case', '4').stderr, /choose case/);
+  assert.match(run('case', '4').stdout, /153,223 − 147,693 = 5,530/);
+  assert.match(run('case', '5').stderr, /choose case/);
   assert.match(run('case', '1', '--history').stderr, /not supported/);
   assert.match(run('story', '../AAA').stderr, /invalid ticker/);
   assert.match(run('story', 'SYN', '--as-of', '2999-01-01').stderr, /future/);

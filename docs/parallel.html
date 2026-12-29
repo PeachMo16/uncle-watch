@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="dark">
 <title>Parallel Timelines · Uncle Watch</title>
 <style>
-:root{--ink:#0b1426;--panel:#14253f;--line:#30486a;--text:#edf5ff;--dim:#adc0dc;--mint:#73efd1;--ice:#8fdcff;--gold:#ffda92;--coral:#ffa79c;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
+:root{--ink:#0b1426;--panel:#14253f;--line:#30486a;--text:#edf5ff;--dim:#adc0dc;--mint:#73efd1;--ice:#8fdcff;--gold:#ffdf90;--coral:#ffbfb8;--mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ink);color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:linear-gradient(177deg,#132745,#0d1c34 40%,var(--ink) 90%);min-height:100vh;color:var(--text);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 [hidden]{display:none!important}
 button,input{font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
 button{background:none;border:0;padding:0}
@@ -27,24 +27,24 @@ nav{height:68px}
 .tools [aria-pressed=true]{background:var(--panel);border-color:var(--line);color:var(--text)}
 .tools a{margin-left:12px;display:grid;place-items:center}
 .tools a,.brand:hover,.tools button:hover{color:var(--mint)}
-.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #365278;border-radius:14px;background:linear-gradient(175deg,#101e3b 18%,#233e6a 70%,#8c779f 108%);height:223px}
+.hero{position:relative;isolation:isolate;overflow:hidden;border:1px solid #365278;border-radius:14px;background:linear-gradient(175deg,#101e3b 18%,#233e6a 70%,#8c779f 108%);height:184px}
 .sky{position:absolute;right:0;bottom:0;height:100%;z-index:-2}
 .hero:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#101f3bd9,#101f3b88 46%,transparent 72%)}
-.caption{padding:42px 34px}
+.caption{padding:29px 34px}
 .kicker{display:flex;align-items:center;gap:11px;color:var(--gold);font-weight:700;letter-spacing:1.7px;font-size:13px}
 .kicker:before{content:"";display:inline-block;width:20px;height:14px;background:var(--gold);clip-path:polygon(0 0,40% 0,40% 16%,100% 16%,100% 100%,0 100%)}
 h1,h2,h3,p{margin:0}
-h1{font-size:clamp(40px,5.7vw,58px);line-height:1.1;letter-spacing:-2.6px;margin:9px 0 10px;font-weight:800;text-shadow:0 4px #101934}
+h1{font-size:clamp(40px,5.4vw,54px);line-height:1.1;letter-spacing:-2.6px;margin:9px 0 10px;font-weight:800;text-shadow:0 4px #101934}
 h1 span{color:var(--mint)}
 :lang(zh) h1{letter-spacing:2px}
 .subtitle{font-size:16px;color:#d3e1fa;font-weight:500}
 h2{font-size:26px;line-height:1.28;letter-spacing:-.7px}
 p{color:var(--dim)}
-section{margin-top:32px}
+section{margin-top:24px}
 section>p{margin-top:8px;max-width:760px}
 .legend{font-size:12px;gap:16px;color:var(--dim)}
 .legend span{display:inline-flex;align-items:center;gap:7px}
-.dot{display:block;aspect-ratio:1;border:2px solid #587292;border-radius:3px;background:#102036}
+.dot{display:block;aspect-ratio:1;border:2px solid #627ea1;border-radius:3px;background:#102036}
 .dot.on,.tile.on{background:#64ddc3;border-color:transparent;box-shadow:inset 0 3px #9bffe1,inset 0 -3px #39b3af;color:#103e47}
 .legend .dot{width:13px}
 .choices{display:grid;gap:12px;margin:20px 0 16px}
@@ -103,22 +103,22 @@ input::-moz-range-thumb{background:var(--gold);border:3px solid #ffb879;border-r
 details{margin-top:10px}
 summary{cursor:pointer;color:var(--ice);width:fit-content}
 details p{margin:10px 0}
-footer{border-top:1px solid #223551;padding:18px 0 32px}
-.note{font-size:12px;color:#9caec9;flex-wrap:wrap;justify-content:space-between;gap:8px}
+footer{border-top:1px solid #30486a;padding:18px 0 32px}
+.note{font-size:12px;color:#b7c9ee;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .blink{animation:blink 3s steps(2,end) infinite}
 .spark{animation:blink 2s steps(2,end) -.8s infinite}
 @keyframes blink{0%,75%,100%{opacity:1}85%{opacity:.15}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media(max-width:860px){
-.hero{height:196px}.caption{padding:40px 24px}.subtitle{font-size:14px}
+.hero{height:178px}.caption{padding:30px 24px}.subtitle{font-size:14px}
 .choice{gap:18px;padding:14px 18px;min-height:72px}.pattern{gap:6px}
 #tiles{grid-template-columns:repeat(10,1fr);gap:10px}
 #trace{gap:14px}.date{font-size:18px}
 }
 @media(max-width:700px){
 nav{height:58px}.brand{font-size:13px;gap:6px}.tools{gap:0}.tools a{margin-left:9px}.tools button{padding:5px 7px}
-.hero{height:208px}.sky{height:172px}.hero:before{background:linear-gradient(90deg,#101e39a8,transparent 80%)}
-.caption{padding:19px 17px}.kicker{font-size:11px}.subtitle{max-width:50%;font-size:13px;line-height:1.4}
+.hero{height:175px}.sky{height:172px}.hero:before{background:linear-gradient(90deg,#101e39a8,transparent 80%)}
+.caption{padding:15px 17px}.kicker{font-size:11px}.subtitle{max-width:50%;font-size:13px;line-height:1.4}
 h1{font-size:clamp(30px,6.2vw,40px);letter-spacing:-1.5px;max-width:52%;margin:9px 0}
 h1 span{display:block}
 :lang(zh) h1{font-size:32px;line-height:1.2}
@@ -140,10 +140,37 @@ section>p,#answer p{font-size:15px}
 #summary{font-size:14px}.step{height:38px;width:36px}.ticks{font-size:11px}
 }
 @media(max-width:400px){
-.sky{height:min(146px,38vw)}.hero{height:193px}.caption{padding:17px 14px}
+.sky{height:min(146px,38vw)}.hero{height:166px}.caption{padding:17px 14px}
 .subtitle{max-width:52%;font-size:12px}.choice{padding:11px}.choice .pattern{gap:3px}
 .console{padding:13px}.controls{gap:7px}.step{width:31px}
 }
+
+[data-mouse]{display:block;aspect-ratio:20/17;overflow:visible;pointer-events:none}
+.mouse-body{transform-origin:10px 17px;animation:mouseSniff 4.8s steps(3,end) infinite}
+.mouse-tail{transform-origin:16px 14px;animation:mouseTail 3.6s steps(4,end) infinite}
+.mouse-eye{transform-origin:6px 11px;animation:mouseBlink 4.7s steps(1,end) infinite}
+.mouse-spark{opacity:0}
+[data-mouse=jump] .mouse-body{animation:mouseHop .64s cubic-bezier(.35,0,.45,1)}
+[data-mouse=jump] .mouse-spark{animation:mouseSpark .8s steps(5,end)}
+[data-mouse=run] .mouse-body{animation:mouseRun .6s steps(6,end)}
+[data-mouse=inspect] .mouse-body{animation:mouseRead .85s steps(6,end)}
+[data-mouse=sleep] .mouse-eye{animation:none;transform:scaleY(.42)}
+[data-mouse=sleep] .mouse-body{animation:mouseNap 2.8s steps(3,end) infinite}
+[data-mouse=sleep] .mouse-tail{animation:none}
+@keyframes mouseBlink{0%,91%,97%,100%{transform:none}92%,96%{transform:scaleY(.35)}94%{transform:none}}
+@keyframes mouseTail{0%,64%,82%,100%{transform:none}70%{transform:rotate(17deg)}76%{transform:rotate(-10deg)}}
+@keyframes mouseSniff{0%,42%,68%,100%{transform:none}49%,60%{transform:translateY(-.4px) rotate(3deg)}55%{transform:translateY(-.7px) rotate(1deg)}}
+@keyframes mouseRun{0%,100%{transform:none}18%{transform:translate(-1px,-1px)}36%{transform:translate(-2px,0)}55%{transform:translate(-2px,-1px)}75%{transform:translate(-1px,0)}}
+@keyframes mouseRead{0%,100%{transform:none}35%,72%{transform:translateX(-1.5px) rotate(-6deg)}}
+@keyframes mouseHop{0%,100%{transform:none}11%,80%{transform:scale(1.03,.93)}42%{transform:translateY(-3.5px) rotate(4deg)}}
+@keyframes mouseSpark{0%,15%,100%{opacity:0}20%,65%{opacity:1;transform:translateY(-2px)}}
+@keyframes mouseNap{50%{transform:scaleY(.95)}}
+@media(prefers-reduced-motion:reduce){[data-mouse] *, .desk-note, .desk-lens{animation:none!important;transition:none!important}}
+
+.sky path[fill="#85efda"]{transform-origin:0px -1px;transform:rotate(var(--clock-angle,0deg));transition:transform .15s ease-out}
+.hero [data-mouse]{width:86px;position:absolute;bottom:17%;right:44px}
+@media(max-width:700px){.hero [data-mouse]{width:78px;right:36px;bottom:16%}.hero{min-height:180px}}
+@media(max-width:400px){.hero [data-mouse]{width:17vw;right:8vw;bottom:13%}.hero{min-height:170px}}
 </style>
 </head>
 <body>
@@ -193,13 +220,6 @@ section>p,#answer p{font-size:15px}
       <path fill="#6885aa" d="M287 86h133v3H287zM302 94h13v1h-13zm77 5h18v1h-18zm26-6h10v1h-10z"/>
       <path fill="#344d74" d="M287 89h133v2H287zM351 96h20v1h-20zM318 98h9v1h-9z"/>
       <path fill="#f8d38b" d="M297 86h4v3h-4zm111 0h4v3h-4z"/>
-      <g transform="translate(346 45) scale(2.4)">
-        <path fill="#fd9992" d="M16 14h2v-3h1V9h-2V8h3v6h-2v1h-3zm-9 1h2v2H6v-1h1zm5 0h2v1h1v1h-3z"/>
-        <path fill="#b9b9d2" d="M4 7H3V4h1V3h3v1h1v2h1V3h1V2h4v1h1v4h-1v1h2v2h1v4h-2v1H4v-1H2v-1H1v-2h1v-1h1V8h1z"/>
-        <path fill="#ffc4c1" d="M11 4h2v3h-3V5h1zM0 11h2v2H0zM4 4h2v2H4z"/>
-        <path fill="#191f38" d="M5 9h2v2H5z"/>
-        <path fill="#d7d8eb" d="M3 12h5v1h6v1H4v-1H3zM10 2h4v1h-4zM4 3h3v1H4z"/>
-      </g>
       <g transform="translate(326 69)">
         <path fill="#ffb981" d="M-4-20v-4h8v4H2v4h-4v-4zM-15-12l-3-3 4-4 4 4z"/>
         <path fill="#b47562" d="M-6-16H6v2h5v3h3v5h2V6h-2v5h-3v3H6v3H-6v-3h-5v-3h-3V6h-2V-6h2v-5h3v-3h5z"/>
@@ -210,6 +230,23 @@ section>p,#answer p{font-size:15px}
         <path fill="#ff9a90" d="M-2-3h4v4h-4z"/>
       </g>
     </svg>
+    <svg data-mouse="idle" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 20 17" aria-hidden="true" shape-rendering="crispEdges">
+  <defs>
+    <path id="tail-and-paws" fill="#be7781" d="M16 14h2v-3h1V9h-2V8h3v6h-2v1h-3zm-9 1h2v2H6v-1h1zm5 0h2v1h1v1h-3z"/>
+    <clipPath id="paws"><rect y="15" width="20" height="2"/></clipPath>
+    <clipPath id="tail"><rect width="20" height="15"/></clipPath>
+  </defs>
+  <path class="mouse-shadow" d="M2 17h16v1H2z" fill="#071630" opacity=".55"/>
+  <g class="mouse-body">
+    <g class="mouse-tail"><use xlink:href="#tail-and-paws" clip-path="url(#tail)"/></g>
+    <use xlink:href="#tail-and-paws" clip-path="url(#paws)"/>
+    <path fill="#9597b7" d="M4 7H3V4h1V3h3v1h1v2h1V3h1V2h4v1h1v4h-1v1h2v2h1v4h-2v1H4v-1H2v-1H1v-2h1v-1h1V8h1z"/>
+    <path fill="#ffc4c1" d="M11 4h2v3h-3V5h1zM0 11h2v2H0zM4 4h2v2H4z"/>
+    <path class="mouse-eye" fill="#191f38" d="M5 9h2v2H5z"/>
+    <path fill="#d7d8eb" d="M3 12h5v1h6v1H4v-1H3z"/>
+  </g>
+  <path class="mouse-spark" fill="#ffdc8a" d="M1 1h1v2h2v1H2v2H1V4h-2V3h2zM16-1h1v1h1v1h-1v1h-1V1h-1V0h1z"/>
+</svg>
     <div class="caption">
       <div class="kicker" id="case"></div>
       <h1 id="title"></h1>
@@ -217,7 +254,7 @@ section>p,#answer p{font-size:15px}
     </div>
   </header>
   <noscript>Enable JavaScript for the offline replay. 请启用 JavaScript 后离线游玩。</noscript>
-  <section id="quiz">
+  <section id="quiz" aria-labelledby="question">
     <header>
       <h2 id="question"></h2>
       <div class="legend">
@@ -226,18 +263,18 @@ section>p,#answer p{font-size:15px}
       </div>
     </header>
     <p id="rules"></p>
-    <div class="choices" id="choices"></div>
+    <div class="choices" id="choices" role="group" aria-labelledby="question"></div>
     <div id="answer" hidden>
       <p id="result" role="status"></p>
       <button class="link" id="replay"></button>
     </div>
   </section>
-  <section id="lab" hidden>
+  <section id="lab" aria-labelledby="experiment" hidden>
     <header>
       <h2 id="experiment"></h2>
       <button id="reset" class="link"></button>
     </header>
-    <p id="hint"></p>
+
     <div class="console">
       <div class="controls">
         <button class="step" id="earlier">−</button>
@@ -282,6 +319,15 @@ const shifted = n => n === 0 ? t('Actual', '真实') : shiftName(n);
 const pad = n => String(n).padStart(2, '0');
 const motion = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
 
+let settle;
+function pose(state) {
+  const mouse = document.querySelector('[data-mouse]');
+  clearTimeout(settle);
+  mouse.dataset.mouse = state;
+  if (state !== 'idle' && state !== 'sleep') {
+    settle = setTimeout(() => { mouse.dataset.mouse = 'idle'; }, 880);
+  }
+}
 function language(chinese) {
   zh = chinese;
   document.documentElement.lang = t('en','zh');
@@ -290,22 +336,20 @@ function language(chinese) {
   $('zh').setAttribute('aria-pressed', zh);
   $('case').textContent = t('CASE 03', '案卷 03') + '  /  ' + ticker;
   $('title').innerHTML = t('Parallel <span>Timelines</span>', '平行<span>时间线</span>');
-  $('subtitle').textContent = t('One mouse. Three calendars. Two forgeries.', '一只小鼠，三本日历，两本动过手脚。');
-  $('match').textContent = t('8-K within ' + days + ' days', days + ' 天内有 8-K');
+  $('subtitle').textContent = t('20 sales · 3 calendars', '20 笔卖出 · 3 条时间线');
+  $('match').textContent = t('8-K on days 1–' + days, '第 1–' + days + ' 天有 8-K');
   $('miss').textContent = t('No match', '未匹配');
-  $('replay').textContent = t('Shuffle & replay ↻','洗牌重玩 ↻');
-  $('experiment').textContent = t('Move the dates', '挪动日历');
-  $('reset').textContent = t('Reset to actual ↺','回到真实日期 ↺');
+  $('replay').textContent = t('Shuffle ↻','重玩 ↻');
+  $('experiment').textContent = t('Shift all sales', '平移卖出日');
+  $('reset').textContent = t('Actual dates ↺','真实日期 ↺');
   $('shift').setAttribute('aria-label', t('Shift all start dates by calendar days', '所有起点平移的自然日数'));
   $('earlier').setAttribute('aria-label', t('One day earlier', '提前一天'));
   $('later').setAttribute('aria-label', t('One day later', '推后一天'));
-  $('hint').textContent = t('Move every sale by the same number of days. Pick a row to follow it to the filing.',
-    '所有卖出日期一起移动。点一个编号，看这笔卖出对应哪份公告。');
   $('period').textContent = ticker + ' · ' + from + ' — ' + to;
   $('caveat').textContent = t('Offline replay · SEC links open online', '离线回放 · 查看 SEC 原件需联网');
   $('interpretation').textContent = t(
-    'Even an arbitrary start date often works. ' + coveredDays + ' of ' + eligibleDays + ' eligible calendar days had a qualifying 8-K in the next ' + days + ' days. Windows overlap and include weekends. Timing alone cannot establish knowledge or intent.',
-    '随手挑一天，也很容易碰上公告。能往后看满 ' + days + ' 天的 ' + eligibleDays + ' 个起点中，' + coveredDays + ' 个都能碰上符合条件的 8-K。窗口彼此重叠，也包括周末。只凭日期推断不出卖方当时知道什么，或为什么卖。');
+    coveredDays + '/' + eligibleDays + ' calendar days also matched. Overlapping windows include weekends. Timing cannot establish knowledge or intent.',
+    '全部可比自然日中，' + coveredDays + '/' + eligibleDays + ' 也能匹配。窗口重叠，含周末。日期无法证明知情或动机。');
   $('methods').textContent = t('Which filings count?', '哪些文件算在内？');
   $('criteria').textContent = t(
     'Case 03 uses QUBT Form 4 non-derivative sales coded S with no 10b5-1 indication. A joint filing counts once per transaction row. A missing plan indication does not rule out a plan. Links point to the original documents, even when the calendar moves.',
@@ -328,7 +372,9 @@ function shuffle() {
     }
   } while (old && old.every((n, i) => order[i] === n));
   guess = null;
+  pose('idle');
   $('shift').value = 0;
+  document.querySelector('.sky').style.removeProperty('--clock-angle');
   row = 8;
   $('lab').hidden = true;
   $('answer').hidden = true;
@@ -339,12 +385,11 @@ function renderQuiz() {
   const revealed = guess !== null;
   const correct = letters[order.indexOf(0)];
   $('question').textContent = revealed
-    ? t('Timeline ' + correct + ' is the real one.', '真实的是时间线 ' + correct + '。')
-    : t('Which timeline is real?', '哪条时间线是真的？');
-  $('rules').textContent = revealed
-    ? t('Select any timeline to inspect its rows below.', '再点一条时间线，查看每笔卖出。')
-    : t('Each square is one of ' + totalRows + ' reported sales. It lights up if QUBT filed a qualifying 8-K in the next ' + days + ' days. I moved every sale a week earlier on one timeline and a week later on another. Pick the untouched one.',
-      '每格是一笔卖出。之后 ' + days + ' 天内，QUBT 提交过符合条件的 8-K 公告，这格就亮。我把一条线的卖出全部提前一周，另一条全推迟一周，公告日期没动。猜猜哪条保留了原来的日期。');
+    ? t(correct + ' · Actual dates', correct + ' · 真实日期')
+    : t('Which calendar is real?', '哪条是真的？');
+  $('rules').hidden = revealed;
+  $('rules').textContent = t('One square per sale. Two calendars shift sales by ±7 days. Filings stay put.',
+    '每格一笔卖出。两条分别提前、推后 7 天，8-K 申报日不变。');
   order.forEach((n, i) => {
     const s = byShift.get(n);
     const el = $('choices').children[i];
@@ -358,15 +403,17 @@ function renderQuiz() {
   });
   if (!revealed) return;
   $('answer').hidden = $('lab').hidden = false;
-  const lead = order[guess] === 0 ? t('You caught me!', '被你抓到了！')
-    : t('You picked ' + letters[guess] + ' (' + shiftName(order[guess]) + ').', '你选了 ' + letters[guess] + '（' + shiftName(order[guess]) + '）。');
+  const lead = order[guess] === 0 ? t('Correct.', '答对了。')
+    : t('You chose ' + letters[guess] + '.', '你选了 ' + letters[guess] + '。');
   $('result').innerHTML = '<strong>' + lead + '</strong> ' + t(
-    'Both shifted timelines have more matches than the real one. The ' + actual.matchedRows + ' real matches lead to just ' + actual.distinctNextDates + ' different filing dates. Try moving row 09 back one day.',
-    '两条改过的时间线，亮的格子都比真的多。真实的 ' + actual.matchedRows + ' 笔匹配只指向 ' + actual.distinctNextDates + ' 个公告日。试试把第 09 行往前挪一天。');
+    'Both shifts matched more often. The real ' + actual.matchedRows + ' matches share ' + actual.distinctNextDates + ' filing dates.',
+    '前后挪一周，匹配都更多。真实的 ' + actual.matchedRows + ' 笔只对应 ' + actual.distinctNextDates + ' 个申报日。');
 }
 
 function setShift(n) {
+  pose(n ? 'run' : 'idle');
   $('shift').value = n;
+  document.querySelector('.sky').style.setProperty('--clock-angle', n * 6 + 'deg');
   showCalendar();
 }
 
@@ -378,8 +425,8 @@ function showCalendar() {
   $('later').disabled = s.offset === +$('shift').max;
   const counts = '<b>' + s.matchedRows + '/' + s.eligibleRows + '</b>';
   const excluded = totalRows - s.eligibleRows;
-  $('summary').innerHTML = counts + t(' matches across ' + s.distinctNextDates + ' distinct filing dates', ' 行匹配，指向 ' + s.distinctNextDates + ' 个公告日') +
-    (excluded ? t(' · ' + excluded + ' striped row excluded', ' · ' + excluded + ' 个斜纹格不计入分母') : '');
+  $('summary').innerHTML = counts + t(' matches · ' + s.distinctNextDates + ' filing dates', ' 匹配 · ' + s.distinctNextDates + ' 个申报日') +
+    (excluded ? t(' · Excluded ' + excluded, ' · 排除 ' + excluded + ' 行') : '');
   s.rows.forEach(([start, gap], i) => {
     const tile = $('tiles').children[i];
     const out = gap === undefined;
@@ -425,10 +472,11 @@ function trace(s) {
     note = t('The sample has no complete window for this start date.', '这个起点超出了可完整观察的范围。');
   } else {
     const realHit = filings[actual.rows[row][3][0]];
-    note = t('No qualifying filing in the following ' + days + ' days.', '接下来的 ' + days + ' 天里没有符合条件的公告。');
-    if (realHit) note += t(' The original sale matched ', ' 实际卖出日对应的公告是 ') + realHit.date + t('.', '。');
+    note = '';
+    if (realHit) note += t('Actual match · ', '实际匹配 · ') + realHit.date + t('.', '。');
   }
   $('insight').textContent = note;
+  $('insight').hidden = !note;
 }
 
 for (let i = 0; i < 3; i++) {
@@ -436,6 +484,7 @@ for (let i = 0; i < 3; i++) {
   button.addEventListener('click', () => {
     if (guess === null) {
       guess = i;
+      pose(order[i] === 0 ? 'jump' : 'inspect');
       renderQuiz();
       showCalendar();
       $('answer').scrollIntoView({ block: 'nearest', behavior: motion() });
@@ -452,6 +501,7 @@ sales.forEach((_, i) => {
   tile.textContent = pad(i + 1);
   tile.addEventListener('click', () => {
     row = i;
+    pose(byShift.get(+$('shift').value).rows[i][1] ? 'inspect' : 'sleep');
     showCalendar();
     $('insight').scrollIntoView({ block: 'nearest', behavior: motion() });
   });
@@ -468,7 +518,7 @@ $('replay').onclick = () => {
 $('reset').onclick = () => setShift(0);
 $('earlier').onclick = () => setShift(+$('shift').value - 1);
 $('later').onclick = () => setShift(+$('shift').value + 1);
-$('shift').oninput = showCalendar;
+$('shift').oninput = () => setShift(+$('shift').value);
 document.querySelectorAll('[data-shift]').forEach(b => b.onclick = () => setShift(+b.dataset.shift));
 shuffle();
 language(false);

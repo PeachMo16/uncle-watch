@@ -1,0 +1,164 @@
+{
+  "snapshots": [
+    {
+      "ticker": "QUBT",
+      "form": "PRE 14A",
+      "filed": "2026-04-20",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026045699/ea0286926-01.htm",
+      "asOf": "2026-04-27",
+      "pages": "34",
+      "outstanding": {
+        "date": "2026-04-17",
+        "shares": 225522037
+      },
+      "rows": [
+        {"name":"Huang","total":24887141,"note":1,"basis":"complete","parts":{"common":22102894,"trust":2184824,"options":400000,"warrants":199423}},
+        {"name":"Roberts","total":1639050,"note":2,"basis":"complete","parts":{"common":1539050,"options":100000}},
+        {"name":"Fagenson","total":750000,"note":3,"basis":"complete","parts":{"common":100000,"options":650000}},
+        {"name":"Turmelle","total":400000,"note":4,"basis":"complete","parts":{"options":400000}},
+        {"name":"Weimer","total":300000,"note":5,"basis":"complete","parts":{"options":300000}},
+        {"name":"Shabani","total":147693,"note":6,"basis":"complete","parts":{"common":37474,"options":110219}},
+        {"name":"Schwartz","total":77261,"note":7,"basis":"complete","parts":{"options":77261}}
+      ],
+      "group": {
+        "total": 28201145,
+        "note": null,
+        "basis": "unavailable",
+        "count": 7,
+        "rollup": "sum"
+      }
+    },
+    {
+      "ticker": "QUBT",
+      "form": "PRER14A",
+      "filed": "2026-04-29",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026049434/ea0286926-03.htm",
+      "asOf": "2026-04-27",
+      "pages": "34",
+      "outstanding": {
+        "date": "2026-04-27",
+        "shares": 225522137
+      },
+      "rows": [
+        {"name":"Huang","total":24687718,"note":1,"basis":"complete","parts":{"common":22102894,"trust":2184824,"options":400000}},
+        {"name":"Roberts","total":1717312,"note":2,"basis":"complete","parts":{"common":1617312,"options":100000}},
+        {"name":"Fagenson","total":755530,"note":3,"basis":"complete","parts":{"common":105530,"options":650000}},
+        {"name":"Turmelle","total":405530,"note":4,"basis":"complete","parts":{"common":5530,"options":400000}},
+        {"name":"Weimer","total":305530,"note":5,"basis":"complete","parts":{"common":5530,"options":300000}},
+        {"name":"Shabani","total":153223,"note":6,"basis":"complete","parts":{"common":37474,"options":110219}},
+        {"name":"Schwartz","total":82791,"note":7,"basis":"complete","parts":{"common":5530,"options":77261}}
+      ],
+      "group": {
+        "total": 28107634,
+        "note": null,
+        "basis": "unavailable",
+        "count": 7,
+        "rollup": "sum"
+      }
+    },
+    {
+      "ticker": "QUBT",
+      "form": "DEF 14A",
+      "filed": "2026-04-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026050296/ea0286926-04.htm",
+      "asOf": "2026-04-27",
+      "pages": "34",
+      "outstanding": {
+        "date": "2026-04-27",
+        "shares": 225522137
+      },
+      "rows": [
+        {"name":"Huang","total":24687718,"note":1,"basis":"complete","parts":{"common":22102894,"trust":2184824,"options":400000}},
+        {"name":"Roberts","total":1717312,"note":2,"basis":"complete","parts":{"common":1617312,"options":100000}},
+        {"name":"Fagenson","total":755530,"note":3,"basis":"complete","parts":{"common":105530,"options":650000}},
+        {"name":"Turmelle","total":405530,"note":4,"basis":"complete","parts":{"common":5530,"options":400000}},
+        {"name":"Weimer","total":305530,"note":5,"basis":"complete","parts":{"common":5530,"options":300000}},
+        {"name":"Shabani","total":153223,"note":6,"basis":"complete","parts":{"common":37474,"options":110219}},
+        {"name":"Schwartz","total":82791,"note":7,"basis":"complete","parts":{"common":5530,"options":77261}}
+      ],
+      "group": {
+        "total": 28107634,
+        "note": null,
+        "basis": "unavailable",
+        "count": 7,
+        "rollup": "sum"
+      }
+    },
+    {
+      "ticker": "IONQ",
+      "form": "DEF 14A",
+      "filed": "2026-04-30",
+      "url": "https://www.sec.gov/Archives/edgar/data/1824920/000119312526197487/ionq-20260430.htm",
+      "asOf": "2026-03-31",
+      "pages": "60–61",
+      "rows": [
+        {"name":"de Masi","total":178681,"note":2,"basis":"complete","parts":{"common":123451,"options":55230}},
+        {"name":"Singh","total":33094,"note":3,"basis":"complete","parts":{"common":23094,"options":10000}},
+        {"name":"Dacier","total":17238,"note":4,"basis":"complete","parts":{"common":17238}},
+        {"name":"Acosta","total":1239,"note":5,"basis":"complete","parts":{"common":1239}},
+        {"name":"Millard","total":23781,"note":6,"basis":"complete","parts":{"common":23781}},
+        {"name":"Chapman","total":387456,"note":7,"basis":"complete","parts":{"common":387456}},
+        {"name":"Kramer","total":1141886,"note":8,"basis":"complete","parts":{"common":1141886}},
+        {"name":"Chou","total":90086,"note":9,"basis":"complete","parts":{"common":55326,"options":34760}},
+        {"name":"Cardillo","total":27337,"note":10,"basis":"complete","parts":{"common":21064,"options":6273}},
+        {"name":"Frankola","total":null,"note":null,"basis":"unavailable"},
+        {"name":"Raymond","total":7662,"note":11,"basis":"complete","parts":{"common":7662}},
+        {"name":"Scannell","total":146396,"note":12,"basis":"complete","parts":{"common":128850,"options":17546}},
+        {"name":"Teuber","total":5000,"note":13,"basis":"complete","parts":{"common":5000}},
+        {"name":"Toledano","total":1408,"note":14,"basis":"complete","parts":{"common":1408}}
+      ],
+      "group": {
+        "total": 2061264,
+        "note": 15,
+        "basis": "complete",
+        "parts": {
+          "common": 1936755,
+          "options": 123809
+        },
+        "count": 14,
+        "rollup": "sum"
+      }
+    },
+    {
+      "ticker": "RGTI",
+      "form": "DEF 14A",
+      "filed": "2026-04-24",
+      "url": "https://www.sec.gov/Archives/edgar/data/1838359/000110465926048555/tm261606-2_def14a.htm",
+      "asOf": "2026-04-15",
+      "pages": "34–35",
+      "rows": [
+        {"name":"Kulkarni","total":2133332,"note":2,"basis":"complete","parts":{"options":2133332}},
+        {"name":"Rivas","total":902768,"note":3,"basis":"complete","parts":{"common":481080,"options":383354,"rsus":38334}},
+        {"name":"Bertelsen","total":511441,"note":4,"basis":"complete","parts":{"common":25609,"options":473332,"rsus":12500}},
+        {"name":"Iannotti","total":434902,"note":5,"basis":"complete","parts":{"options":420000,"rsus":14902}},
+        {"name":"Fitzgerald","total":133046,"note":6,"basis":"complete","parts":{"common":19772,"options":98372,"rsus":14902}},
+        {"name":"Johnson","total":490209,"note":7,"basis":"complete","parts":{"common":278560,"options":196747,"rsus":14902}},
+        {"name":"Clifton","total":710016,"note":8,"basis":"complete","parts":{"common":488864,"warrants":206250,"rsus":14902}},
+        {"name":"Sandford","total":120371,"note":9,"basis":"complete","parts":{"common":105469,"rsus":14902}}
+      ],
+      "group": {
+        "total": 5436085,
+        "note": 10,
+        "basis": "complete",
+        "parts": {
+          "common": 1399354,
+          "options": 3705137,
+          "rsus": 125344,
+          "warrants": 206250
+        },
+        "count": 8,
+        "rollup": "sum"
+      }
+    }
+  ],
+  "context": {
+    "grant": {
+      "ticker": "QUBT",
+      "holder": "Shabani",
+      "filed": "2026-04-14",
+      "url": "https://www.sec.gov/Archives/edgar/data/1758009/000121390026043662/xslF345X06/ownership.xml",
+      "rsus": 22123,
+      "immediateFraction": "1/4"
+    }
+  }
+}
